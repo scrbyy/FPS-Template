@@ -22,7 +22,7 @@ namespace scrbyy.FpsTemplate.Weapons
         protected HitHandler _hitHandler;
 
         protected CancellationTokenSource _attackCts;
-        protected float _lastAttackTime;
+        protected float _lastAttackTime = float.NegativeInfinity;
 
         public WeaponAttacker(
             AttackMethodData attackConfig,
@@ -43,14 +43,14 @@ namespace scrbyy.FpsTemplate.Weapons
             _isAutoAttacking = true;
             try
             {
-                float interval = _attackData.AfterAttackDelay;
-                float nextAttackTime = Time.time;
+                float interval = Mathf.Max(0f, _attackData.AfterAttackDelay);
+                float nextAttackTime = Mathf.Max(Time.time, _lastAttackTime + interval);
 
                 while (_isAutoAttacking && CanAttack())
                 {
                     float delay = nextAttackTime - Time.time;
 
-                    if (delay > 0)
+                    if (delay > 0f)
                     {
                         await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: _attackCts.Token);
                     }
@@ -59,12 +59,8 @@ namespace scrbyy.FpsTemplate.Weapons
 
                     SingleAttack();
 
-                    nextAttackTime += interval;
-
-                    if (nextAttackTime < Time.time)
-                    {
-                        nextAttackTime = Time.time;
-                    }
+                    interval = Mathf.Max(0f, _attackData.AfterAttackDelay);
+                    nextAttackTime = Mathf.Max(Time.time, _lastAttackTime + interval);
                 }
             }
             catch (OperationCanceledException) { }
