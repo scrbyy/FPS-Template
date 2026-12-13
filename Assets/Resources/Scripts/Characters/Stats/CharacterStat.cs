@@ -1,6 +1,4 @@
-using scrbyy.FpsTemplate.GameCycle;
 using UnityEngine;
-using Zenject;
 
 namespace scrbyy.FpsTemplate.Characters.Stats
 {
@@ -16,9 +14,7 @@ namespace scrbyy.FpsTemplate.Characters.Stats
         [SerializeField] protected float _currentValue;
         [SerializeField] protected float _maxValue;
 
-        [Inject] private Pauser _pauser;
-
-        private bool _isDead = false;
+        private bool _isEmpty = false;
 
         public virtual void Increase(float increasingValue)
         {
@@ -38,7 +34,7 @@ namespace scrbyy.FpsTemplate.Characters.Stats
 
         public virtual void Decrease(float decreasingValue)
         {
-            if (_isDead) return;
+            if (_isEmpty) return;
 
             if (decreasingValue > 0)
             {
@@ -63,9 +59,8 @@ namespace scrbyy.FpsTemplate.Characters.Stats
 
         protected virtual void HandleEmptyValue()
         {
-            _isDead = true;
+            _isEmpty = true;
             OnValueExhausted?.Invoke();
-            _pauser.Pause();
         }
     }
 }

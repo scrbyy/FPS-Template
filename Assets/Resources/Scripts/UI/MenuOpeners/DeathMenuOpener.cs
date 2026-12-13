@@ -9,13 +9,13 @@ namespace scrbyy.FpsTemplate.UI.MenuOpeners
     {
         [SerializeField] private CharacterHealth _playerHealth;
         [SerializeField] private GameObject _hud;
-        [Inject] private Pauser _pauser;
+        [Inject] private GameFSM _gameFSM;
 
         public override void OpenMenu()
         {
             base.OpenMenu();
             _hud.SetActive(false);
-            _pauser.Pause();
+            _gameFSM.SetState<PauseState>();
         }
 
         protected override void Subscribe()
