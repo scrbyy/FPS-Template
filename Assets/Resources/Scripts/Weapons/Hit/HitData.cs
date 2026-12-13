@@ -15,7 +15,7 @@ namespace scrbyy.FpsTemplate.Weapons.Hit
         public void SetData(RaycastHit raycast)
         {
             HitPoint = raycast.point;
-            GameObject = raycast.transform.gameObject;
+            GameObject = raycast.collider.gameObject;
             Normal = raycast.normal;
         }
     }
