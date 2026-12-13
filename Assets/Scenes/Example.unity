@@ -5900,7 +5900,6 @@ GameObject:
   - component: {fileID: 330585548}
   - component: {fileID: 330585549}
   - component: {fileID: 330585547}
-  - component: {fileID: 330585550}
   m_Layer: 9
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -6058,28 +6057,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFovEffect
   _maxFov: 90
-  _decreaseSpeed: 3
-  _increaseSpeed: 4
-  _minSpeedThreshold: 4.5
-  _maxSpeedThreshold: 15
-  _characterEngine: {fileID: 755122330}
---- !u!114 &330585550
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c42d3f5d828c73643af7f6912ba797ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _sideTiltIntensity: 0.15
-  _tiltSmoothing: 8
-  _minSpeedFactor: 0.1
-  _maxSpeedFactor: 0.25
-  _referenceSpeed: 1
+  _decreaseSpeed: 5
+  _increaseSpeed: 3
+  _minSpeedThreshold: 4
+  _maxSpeedThreshold: 12
   _characterEngine: {fileID: 755122330}
 --- !u!43 &335527066
 Mesh:
@@ -35231,9 +35212,9 @@ MonoBehaviour:
   _returnSpeed: 80
   _shakeDamping: 7
   _effectWeight: 0.5
-  _maxForce: 5
+  _maxForce: 3
   _minFallSpeedThreshold: -1
-  _forceMultiplier: 0.5
+  _forceMultiplier: 0.25
   _inAirCompressionForce: 3
   _maxInAirOffset: 0.2
   _fallingForceMultiplier: 0.02
@@ -35298,14 +35279,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27949b38ae0c655469583138a0bcce54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _force: {x: 0.6, y: 0.25}
-  _smoothness: 4
+  _force: {x: 1, y: 0.8}
+  _smoothness: 5
   _inverseX: 1
   _inverseY: 0
-  _minX: -8
-  _maxX: 8
-  _minY: -12
-  _maxY: 14
+  _minX: -15
+  _maxX: 15
+  _minY: -15
+  _maxY: 15
 --- !u!43 &1557964667
 Mesh:
   m_ObjectHideFlags: 0
@@ -48705,6 +48686,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1374709453700450218}
   - {fileID: 7712963201048273184}
   - {fileID: 347198834390952014}
   - {fileID: 3082117418172605329}
@@ -48911,11 +48893,11 @@ Transform:
   m_GameObject: {fileID: 1421971192465823964}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.75, y: 1.25, z: -0.075}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7712963201048273184}
+  m_Father: {fileID: 729387570082434346}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1375770796213811842
 Transform:
@@ -50065,7 +50047,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -50149,27 +50131,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3972521169477250744
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7584382812039162904}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5, y: 2.5, z: 0.25}
-  m_Center: {x: 0.75, y: 0.25, z: 0}
 --- !u!1 &3990954906019781860
 GameObject:
   m_ObjectHideFlags: 0
@@ -51738,7 +51699,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7712963201048273184}
-  - component: {fileID: 3972521169477250744}
   m_Layer: 10
   m_Name: Pivot
   m_TagString: Untagged
@@ -51839,7 +51799,6 @@ Transform:
   m_Children:
   - {fileID: 2742000654070025210}
   - {fileID: 5312482262031835265}
-  - {fileID: 1374709453700450218}
   m_Father: {fileID: 729387570082434346}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7798196043850417251
