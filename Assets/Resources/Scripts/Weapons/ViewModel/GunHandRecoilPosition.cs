@@ -1,5 +1,4 @@
 using UnityEngine;
-
 using scrbyy.FpsTemplate.Characters.Player.CameraSystem.Effects;
 
 namespace scrbyy.FpsTemplate.Weapons.ViewModel
@@ -15,29 +14,29 @@ namespace scrbyy.FpsTemplate.Weapons.ViewModel
         [SerializeField] private Vector3 _maxBounds;
 
         [Header("Return Speed and Snappiness")]
-        [SerializeField] private float _returnSpeed;
-        [SerializeField] private float _snappiness;
+        [SerializeField, Min(0f)] private float _returnSpeed;
+        [SerializeField, Min(0f)] private float _snappiness;
 
         [Header("Diminishing Dynamics")]
-        [SerializeField] private float _recoilDecreaseFactor;
-        [SerializeField] private float _minRecoilMultiplier;
-        [SerializeField] private float _resetTime;
+        [SerializeField, Range(0f, 1f)] private float _recoilDecreaseFactor;
+        [SerializeField, Min(0f)] private float _minRecoilMultiplier;
+        [SerializeField, Min(0f)] private float _resetTime;
 
         [Header("References")]
         [SerializeField] private Guns.Gun _gun;
 
-        private Vector3 initialPosition;
-        private Vector3 currentPosition;
-        private Vector3 targetPosition;
+        private Vector3 _initialPosition;
+        private Vector3 _currentPosition;
+        private Vector3 _targetPosition;
 
         private int _shotCount;
         private float _lastShotTime;
 
-        private void Start()
+        private void Awake()
         {
-            initialPosition = Vector3.zero;
-            currentPosition = initialPosition;
-            targetPosition = initialPosition;
+            _initialPosition = Vector3.zero;
+            _currentPosition = _initialPosition;
+            _targetPosition = _initialPosition;
         }
 
         private void Update()
@@ -47,17 +46,24 @@ namespace scrbyy.FpsTemplate.Weapons.ViewModel
                 _shotCount = 0;
             }
 
-            targetPosition = Vector3.Lerp(targetPosition, initialPosition, _returnSpeed * Time.deltaTime);
+            float dt = Time.deltaTime;
+            if (dt <= 0f)
+                return;
 
-            currentPosition = Vector3.Lerp(currentPosition, targetPosition, _snappiness * Time.deltaTime);
+            float returnT = 1f - Mathf.Exp(-_returnSpeed * dt);
+            float snapT = 1f - Mathf.Exp(-_snappiness * dt);
+
+            _targetPosition = Vector3.Lerp(_targetPosition, _initialPosition, returnT);
+            _currentPosition = Vector3.Lerp(_currentPosition, _targetPosition, snapT);
         }
 
         public void FireRecoil()
         {
             _lastShotTime = Time.time;
 
-            float currentMultiplier = Mathf.Pow(_recoilDecreaseFactor, _shotCount);
-            currentMultiplier = Mathf.Max(currentMultiplier, _minRecoilMultiplier);
+            float decrease = Mathf.Clamp01(_recoilDecreaseFactor);
+            float minMult = Mathf.Max(0f, _minRecoilMultiplier);
+            float currentMultiplier = Mathf.Max(Mathf.Pow(decrease, _shotCount), minMult);
 
             Vector3 randomOffset = new Vector3(
                 Random.Range(-_recoilRandomness.x, _recoilRandomness.x),
@@ -67,11 +73,14 @@ namespace scrbyy.FpsTemplate.Weapons.ViewModel
 
             Vector3 finalRecoil = (_recoilForce + randomOffset) * currentMultiplier;
 
-            targetPosition += finalRecoil;
+            _targetPosition += finalRecoil;
 
-            targetPosition.x = Mathf.Clamp(targetPosition.x, initialPosition.x + _minBounds.x, initialPosition.x + _maxBounds.x);
-            targetPosition.y = Mathf.Clamp(targetPosition.y, initialPosition.y + _minBounds.y, initialPosition.y + _maxBounds.y);
-            targetPosition.z = Mathf.Clamp(targetPosition.z, initialPosition.z + _minBounds.z, initialPosition.z + _maxBounds.z);
+            Vector3 minAllowed = _initialPosition + _minBounds;
+            Vector3 maxAllowed = _initialPosition + _maxBounds;
+
+            _targetPosition.x = Mathf.Clamp(_targetPosition.x, minAllowed.x, maxAllowed.x);
+            _targetPosition.y = Mathf.Clamp(_targetPosition.y, minAllowed.y, maxAllowed.y);
+            _targetPosition.z = Mathf.Clamp(_targetPosition.z, minAllowed.z, maxAllowed.z);
 
             _shotCount++;
         }
@@ -90,7 +99,7 @@ namespace scrbyy.FpsTemplate.Weapons.ViewModel
 
         public override Vector3 GetLocalOffset()
         {
-            return currentPosition - initialPosition;
+            return _currentPosition - _initialPosition;
         }
     }
 }
