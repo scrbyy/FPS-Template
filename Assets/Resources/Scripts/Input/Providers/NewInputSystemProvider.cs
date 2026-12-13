@@ -51,6 +51,7 @@ namespace scrbyy.FpsTemplate.InputSystem
 
             _inputActions.Player.ToggleDebug.performed += OnDebugMenu;
             _inputActions.Player.TogglePause.performed += OnPauseMenu;
+            _inputActions.UI.TogglePause.performed += OnPauseMenu;
         }
 
         private void OnDestroy()
@@ -71,6 +72,7 @@ namespace scrbyy.FpsTemplate.InputSystem
 
             _inputActions.Player.ToggleDebug.performed -= OnDebugMenu;
             _inputActions.Player.TogglePause.performed -= OnPauseMenu;
+            _inputActions.UI.TogglePause.performed -= OnPauseMenu;
         }
 
         private void OnJump(InputAction.CallbackContext ctx) => OnJumpStarted?.Invoke();

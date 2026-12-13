@@ -1,13 +1,13 @@
-﻿using Zenject;
-using scrbyy.FpsTemplate.GameCycle;
+﻿using scrbyy.FpsTemplate.Weapons.AttackMethods;
+using Zenject;
 
-namespace scrbyy.FpsTemplate.Installers
+namespace Assets.Resources.Scripts.Installers
 {
     public class AttackMethodFactoryInstaller : MonoInstaller
     {
         public override void InstallBindings()
         {
-            Container.Bind<Pauser>().AsSingle();
+            Container.Bind<AttackMethodFactory>().AsSingle();
         }
     }
 }

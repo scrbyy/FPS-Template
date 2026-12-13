@@ -728,7 +728,7 @@ namespace scrbyy.FpsTemplate.InputSystem
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""TooglePause"",
+                    ""name"": ""TogglePause"",
                     ""type"": ""Button"",
                     ""id"": ""172bf7f4-ecdc-492b-86ac-db075a6e3206"",
                     ""expectedControlType"": """",
@@ -1163,7 +1163,7 @@ namespace scrbyy.FpsTemplate.InputSystem
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""TooglePause"",
+                    ""action"": ""TogglePause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1260,7 +1260,7 @@ namespace scrbyy.FpsTemplate.InputSystem
             m_UI_ScrollWheel = m_UI.FindAction("ScrollWheel", throwIfNotFound: true);
             m_UI_TrackedDevicePosition = m_UI.FindAction("TrackedDevicePosition", throwIfNotFound: true);
             m_UI_TrackedDeviceOrientation = m_UI.FindAction("TrackedDeviceOrientation", throwIfNotFound: true);
-            m_UI_TooglePause = m_UI.FindAction("TooglePause", throwIfNotFound: true);
+            m_UI_TogglePause = m_UI.FindAction("TogglePause", throwIfNotFound: true);
         }
 
         ~@InputActionsAsset()
@@ -1580,7 +1580,7 @@ namespace scrbyy.FpsTemplate.InputSystem
         private readonly InputAction m_UI_ScrollWheel;
         private readonly InputAction m_UI_TrackedDevicePosition;
         private readonly InputAction m_UI_TrackedDeviceOrientation;
-        private readonly InputAction m_UI_TooglePause;
+        private readonly InputAction m_UI_TogglePause;
         /// <summary>
         /// Provides access to input actions defined in input action map "UI".
         /// </summary>
@@ -1633,9 +1633,9 @@ namespace scrbyy.FpsTemplate.InputSystem
             /// </summary>
             public InputAction @TrackedDeviceOrientation => m_Wrapper.m_UI_TrackedDeviceOrientation;
             /// <summary>
-            /// Provides access to the underlying input action "UI/TooglePause".
+            /// Provides access to the underlying input action "UI/TogglePause".
             /// </summary>
-            public InputAction @TooglePause => m_Wrapper.m_UI_TooglePause;
+            public InputAction @TogglePause => m_Wrapper.m_UI_TogglePause;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1692,9 +1692,9 @@ namespace scrbyy.FpsTemplate.InputSystem
                 @TrackedDeviceOrientation.started += instance.OnTrackedDeviceOrientation;
                 @TrackedDeviceOrientation.performed += instance.OnTrackedDeviceOrientation;
                 @TrackedDeviceOrientation.canceled += instance.OnTrackedDeviceOrientation;
-                @TooglePause.started += instance.OnTooglePause;
-                @TooglePause.performed += instance.OnTooglePause;
-                @TooglePause.canceled += instance.OnTooglePause;
+                @TogglePause.started += instance.OnTogglePause;
+                @TogglePause.performed += instance.OnTogglePause;
+                @TogglePause.canceled += instance.OnTogglePause;
             }
 
             /// <summary>
@@ -1736,9 +1736,9 @@ namespace scrbyy.FpsTemplate.InputSystem
                 @TrackedDeviceOrientation.started -= instance.OnTrackedDeviceOrientation;
                 @TrackedDeviceOrientation.performed -= instance.OnTrackedDeviceOrientation;
                 @TrackedDeviceOrientation.canceled -= instance.OnTrackedDeviceOrientation;
-                @TooglePause.started -= instance.OnTooglePause;
-                @TooglePause.performed -= instance.OnTooglePause;
-                @TooglePause.canceled -= instance.OnTooglePause;
+                @TogglePause.started -= instance.OnTogglePause;
+                @TogglePause.performed -= instance.OnTogglePause;
+                @TogglePause.canceled -= instance.OnTogglePause;
             }
 
             /// <summary>
@@ -2014,12 +2014,12 @@ namespace scrbyy.FpsTemplate.InputSystem
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnTrackedDeviceOrientation(InputAction.CallbackContext context);
             /// <summary>
-            /// Method invoked when associated input action "TooglePause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// Method invoked when associated input action "TogglePause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>
             /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-            void OnTooglePause(InputAction.CallbackContext context);
+            void OnTogglePause(InputAction.CallbackContext context);
         }
     }
 }

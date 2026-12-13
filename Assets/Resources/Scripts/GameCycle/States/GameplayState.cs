@@ -14,7 +14,7 @@ namespace scrbyy.FpsTemplate.GameCycle
         {
             CursorVisibility.Hide();
             Time.timeScale = 1.0f;
-            _actionMapChanger.SetPlayerActionMap();
+            _actionMapChanger.ActivatePlayerMap();
         }
 
         public void Exit() { }

@@ -13,7 +13,7 @@ namespace scrbyy.FpsTemplate.GameCycle
         {
             CursorVisibility.Show();
             Time.timeScale = 0f;
-            _actionMapChanger.SetUIActionMap();
+            _actionMapChanger.ActivateUIActionMap();
         }
         public void Exit() { }
     }

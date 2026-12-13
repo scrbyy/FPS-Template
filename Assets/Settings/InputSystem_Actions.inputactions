@@ -640,7 +640,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "TooglePause",
+                    "name": "TogglePause",
                     "type": "Button",
                     "id": "172bf7f4-ecdc-492b-86ac-db075a6e3206",
                     "expectedControlType": "",
@@ -1075,7 +1075,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "TooglePause",
+                    "action": "TogglePause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -9,12 +9,12 @@ namespace scrbyy.FpsTemplate.InputSystem
         [Inject] private InputActionsAsset _inputActions;
         private InputActionMap _activeMap;
 
-        public void SetPlayerActionMap()
+        public void ActivatePlayerMap()
         {
             ChangeActionMap(_inputActions.Player);
         }
 
-        public void SetUIActionMap()
+        public void ActivateUIActionMap()
         {
             ChangeActionMap(_inputActions.UI);
         }

@@ -11,13 +11,13 @@ namespace scrbyy.FpsTemplate.GameCycle
         public void Pause()
         {
             _gameFSM.SetState<PauseState>();
-            _actionMapChanger.SetUIActionMap();
+            _actionMapChanger.ActivateUIActionMap();
         }
 
         public void Unpause()
         {
             _gameFSM.SetState<GameplayState>();
-            _actionMapChanger.SetPlayerActionMap();
+            _actionMapChanger.ActivatePlayerMap();
         }
     }
 }

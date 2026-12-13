@@ -1,4 +1,4 @@
-﻿using scrbyy.FpsTemplate.Weapons.AttackMethods;
+﻿using scrbyy.FpsTemplate.GameCycle;
 using Zenject;
 
 namespace Assets.Resources.Scripts.Installers
@@ -7,7 +7,7 @@ namespace Assets.Resources.Scripts.Installers
     {
         public override void InstallBindings()
         {
-            Container.Bind<AttackMethodFactory>().AsSingle();
+            Container.Bind<Pauser>().AsSingle();
         }
     }
 }
