@@ -1,10 +1,13 @@
 using scrbyy.FpsTemplate.InputSystem;
 using Zenject;
 
-public class InputAssetInstaller : MonoInstaller
+namespace scrbyy.FpsTemplate.Installers
 {
-    public override void InstallBindings()
+    public class InputAssetInstaller : MonoInstaller
     {
-        Container.Bind<InputActionsAsset>().AsSingle().NonLazy();
+        public override void InstallBindings()
+        {
+            Container.Bind<InputActionsAsset>().AsSingle().NonLazy();
+        }
     }
 }

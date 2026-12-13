@@ -1,7 +1,7 @@
 ﻿using scrbyy.FpsTemplate.GameCycle;
 using Zenject;
 
-namespace Assets.Resources.Scripts.Installers
+namespace scrbyy.FpsTemplate.Installers
 {
     public class PauserInstaller : MonoInstaller
     {

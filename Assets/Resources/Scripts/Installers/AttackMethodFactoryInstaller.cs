@@ -1,7 +1,7 @@
 ﻿using scrbyy.FpsTemplate.Weapons.AttackMethods;
 using Zenject;
 
-namespace Assets.Resources.Scripts.Installers
+namespace scrbyy.FpsTemplate.Installers
 {
     public class AttackMethodFactoryInstaller : MonoInstaller
     {

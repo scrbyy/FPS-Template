@@ -2,12 +2,15 @@ using scrbyy.FpsTemplate.InputSystem;
 using UnityEngine;
 using Zenject;
 
-public class MapChangerInstaller : MonoInstaller
+namespace scrbyy.FpsTemplate.Installers
 {
-    [SerializeField] private ActionMapChanger _actionMapChanger;
-
-    public override void InstallBindings()
+    public class MapChangerInstaller : MonoInstaller
     {
-        Container.Bind<ActionMapChanger>().FromInstance(_actionMapChanger).AsSingle().NonLazy();
+        [SerializeField] private ActionMapChanger _actionMapChanger;
+
+        public override void InstallBindings()
+        {
+            Container.Bind<ActionMapChanger>().FromInstance(_actionMapChanger).AsSingle().NonLazy();
+        }
     }
 }
