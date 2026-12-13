@@ -14,13 +14,13 @@ namespace scrbyy.FpsTemplate.InputSystem
 
         public Vector2 LookInput => _inputActions?.Player.Look.ReadValue<Vector2>() ?? Vector2.zero;
 
-        public event Action OnShootReleased;
-        public event Action OnShootStarted;
+        public event Action OnAttackReleased;
+        public event Action OnAttackStarted;
         public event Action OnReloadStarted;
 
         public event Action OnJumpStarted;
-        public event Action OnSprintStarted;
-        public event Action OnSprintReleased;
+        public event Action OnRunStarted;
+        public event Action OnRunReleased;
         public event Action OnDashStarted;
 
         public event Action OnNextWeaponSelected;
@@ -41,13 +41,13 @@ namespace scrbyy.FpsTemplate.InputSystem
             _inputActions.Player.NextWeapon.performed += OnNextWeapon;
             _inputActions.Player.PreviousWeapon.performed += OnPreviousWeapon;
 
-            _inputActions.Player.Sprint.started += OnSprintStart;
-            _inputActions.Player.Sprint.canceled += OnSprintCancel;
+            _inputActions.Player.Run.started += OnRunStart;
+            _inputActions.Player.Run.canceled += OnRunCancel;
 
             _inputActions.Player.Dash.started += OnDashStart;
 
-            _inputActions.Player.Fire.started += OnShootStart;
-            _inputActions.Player.Fire.canceled += OnShootCancel;
+            _inputActions.Player.Attack.started += OnShootStart;
+            _inputActions.Player.Attack.canceled += OnShootCancel;
 
             _inputActions.Player.ToggleDebug.performed += OnDebugMenu;
             _inputActions.Player.TogglePause.performed += OnPauseMenu;
@@ -61,13 +61,13 @@ namespace scrbyy.FpsTemplate.InputSystem
             _inputActions.Player.NextWeapon.performed -= OnNextWeapon;
             _inputActions.Player.PreviousWeapon.performed -= OnPreviousWeapon;
 
-            _inputActions.Player.Sprint.started -= OnSprintStart;
-            _inputActions.Player.Sprint.canceled -= OnSprintCancel;
+            _inputActions.Player.Run.started -= OnRunStart;
+            _inputActions.Player.Run.canceled -= OnRunCancel;
 
             _inputActions.Player.Dash.started -= OnDashStart;
 
-            _inputActions.Player.Fire.started -= OnShootStart;
-            _inputActions.Player.Fire.canceled -= OnShootCancel;
+            _inputActions.Player.Attack.started -= OnShootStart;
+            _inputActions.Player.Attack.canceled -= OnShootCancel;
 
             _inputActions.Player.ToggleDebug.performed -= OnDebugMenu;
             _inputActions.Player.TogglePause.performed -= OnPauseMenu;
@@ -83,15 +83,15 @@ namespace scrbyy.FpsTemplate.InputSystem
 
         private void OnPreviousWeapon(InputAction.CallbackContext ctx) => OnPreviousWeaponSelected?.Invoke();
 
-        private void OnSprintStart(InputAction.CallbackContext ctx) => OnSprintStarted?.Invoke();
+        private void OnRunStart(InputAction.CallbackContext ctx) => OnRunStarted?.Invoke();
 
-        private void OnSprintCancel(InputAction.CallbackContext ctx) => OnSprintReleased?.Invoke();
+        private void OnRunCancel(InputAction.CallbackContext ctx) => OnRunReleased?.Invoke();
 
         private void OnDashStart(InputAction.CallbackContext ctx) => OnDashStarted?.Invoke();
 
-        private void OnShootStart(InputAction.CallbackContext ctx) => OnShootStarted?.Invoke();
+        private void OnShootStart(InputAction.CallbackContext ctx) => OnAttackStarted?.Invoke();
 
-        private void OnShootCancel(InputAction.CallbackContext ctx) => OnShootReleased?.Invoke();
+        private void OnShootCancel(InputAction.CallbackContext ctx) => OnAttackReleased?.Invoke();
 
         private void OnDebugMenu(InputAction.CallbackContext ctx) => OnDebugMenuToggled?.Invoke();
 

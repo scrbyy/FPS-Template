@@ -4,8 +4,8 @@ namespace scrbyy.FpsTemplate.InputSystem.Interfaces
 {
     public interface IWeaponInputProvider
     {
-        public event Action OnShootReleased;
-        public event Action OnShootStarted;
+        public event Action OnAttackReleased;
+        public event Action OnAttackStarted;
 
         public event Action OnReloadStarted;
     }

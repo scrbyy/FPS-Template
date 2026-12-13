@@ -89,14 +89,14 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
 
         private void OnEnable()
         {
-            _inputProvider.OnSprintStarted += TryRun;
-            _inputProvider.OnSprintReleased += CancelRun;
+            _inputProvider.OnRunStarted += TryRun;
+            _inputProvider.OnRunReleased += CancelRun;
         }
 
         private void OnDisable()
         {
-            _inputProvider.OnSprintReleased -= CancelRun;
-            _inputProvider.OnSprintStarted -= TryRun;
+            _inputProvider.OnRunReleased -= CancelRun;
+            _inputProvider.OnRunStarted -= TryRun;
 
             CancelRun();
         }

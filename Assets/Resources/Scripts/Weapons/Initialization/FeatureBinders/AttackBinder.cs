@@ -10,17 +10,17 @@ namespace scrbyy.FpsTemplate.Weapons.Initialization
 
         public void Subscribe(Weapon weapon)
         {
-            if (weapon.FireMode == FireMode.Automatic) _inputProvider.OnShootStarted += weapon.Attack;
-            else _inputProvider.OnShootReleased += weapon.Attack;
-            _inputProvider.OnShootReleased += weapon.StopAttack;
+            if (weapon.FireMode == FireMode.Automatic) _inputProvider.OnAttackStarted += weapon.Attack;
+            else _inputProvider.OnAttackReleased += weapon.Attack;
+            _inputProvider.OnAttackReleased += weapon.StopAttack;
 
         }
 
         public void Unsubscribe(Weapon weapon)
         {
-            if (weapon.FireMode == FireMode.Automatic) _inputProvider.OnShootStarted -= weapon.Attack;
-            else _inputProvider.OnShootReleased -= weapon.Attack;
-            _inputProvider.OnShootReleased -= weapon.StopAttack;
+            if (weapon.FireMode == FireMode.Automatic) _inputProvider.OnAttackStarted -= weapon.Attack;
+            else _inputProvider.OnAttackReleased -= weapon.Attack;
+            _inputProvider.OnAttackReleased -= weapon.StopAttack;
         }
     }
 }

@@ -9,8 +9,8 @@ namespace scrbyy.FpsTemplate.InputSystem.Interfaces
 
         public event Action OnJumpStarted;
 
-        public event Action OnSprintStarted;
-        public event Action OnSprintReleased;
+        public event Action OnRunStarted;
+        public event Action OnRunReleased;
 
         public event Action OnDashStarted;
     }
