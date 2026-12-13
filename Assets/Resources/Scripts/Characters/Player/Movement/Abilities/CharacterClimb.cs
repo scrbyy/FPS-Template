@@ -53,7 +53,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
         {
             if (!_groundCheck.IsGrounded && !_isClimbing)
             {
-                _speedBeforeClimb = transform.TransformDirection(_characterEngine.Velocity).z;
+                _speedBeforeClimb = transform.InverseTransformDirection(_characterEngine.Velocity).z;
                 CalculateWallTop();
             }
         }
