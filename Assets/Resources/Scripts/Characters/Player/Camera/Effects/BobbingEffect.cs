@@ -44,7 +44,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.CameraSystem.Effects
 
         private void LateUpdate()
         {
-            if (!_characterEngine.IsImpulseActive)
+            if (!_characterEngine.IsImpulseActive && _characterEngine.IsMoving())
             {
                 Vector2 moveInput = _inputProvider.MoveInput;
                 Vector3 velocity = _characterEngine.Velocity;

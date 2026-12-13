@@ -1,6 +1,7 @@
 ﻿using Zenject;
 using UnityEngine;
 using scrbyy.FpsTemplate.GameCycle;
+using scrbyy.FpsTemplate.InputSystem.Interfaces;
 
 namespace scrbyy.FpsTemplate.UI.MenuOpeners
 {
@@ -8,39 +9,43 @@ namespace scrbyy.FpsTemplate.UI.MenuOpeners
     {
         [SerializeField] protected GameObject _hud;
         [Inject] private GameFSM _gameFSM;
+        [Inject] private Pauser _pauser;
+        [Inject] private IUIMenuProvider _uiMenuProvider;
 
-        protected override void OpenMenu()
+        public override void OpenMenu()
         {
             base.OpenMenu();
             _hud.SetActive(false);
+            _pauser.Pause();
         }
 
-        protected override void CloseMenu()
+        public override void CloseMenu()
         {
             base.CloseMenu();
             _hud.SetActive(true);
+            _pauser.Unpause();
+        }
+
+        public override void ToggleMenu()
+        {
+            if (_gameFSM.CurrentState is PauseState)
+            {
+                CloseMenu();        
+            }
+            else
+            {
+                OpenMenu();
+            }
         }
 
         protected override void Subscribe()
         {
-            _gameFSM.OnStateChanged += Handle;
+            _uiMenuProvider.OnPauseMenuToggled += ToggleMenu;
         }
 
         protected override void Unsubscribe()
         {
-            _gameFSM.OnStateChanged -= Handle;
-        }
-
-        private void Handle(IGameState state)
-        {
-            if (state is PauseState)
-            {
-                OpenMenu();
-            }
-            else
-            {
-                CloseMenu();
-            }
+            _uiMenuProvider.OnPauseMenuToggled -= ToggleMenu;
         }
     }
 }

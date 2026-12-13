@@ -6,19 +6,19 @@ namespace scrbyy.FpsTemplate.UI.MenuOpeners
     {
         [SerializeField] protected GameObject _menu;
 
-        protected virtual void OpenMenu()
+        public virtual void OpenMenu()
         {
             if (_menu.activeSelf == true) return;
             _menu.SetActive(true);
         }
 
-        protected virtual void CloseMenu()
+        public virtual void CloseMenu()
         {
             if (_menu.activeSelf == false) return;
             _menu.SetActive(false);
         }
 
-        protected virtual void ToggleMenu()
+        public virtual void ToggleMenu()
         {
             if(_menu.activeSelf == true)
             {

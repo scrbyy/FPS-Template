@@ -1,11 +1,22 @@
 using scrbyy.FpsTemplate.Characters.Stats;
+using scrbyy.FpsTemplate.GameCycle;
 using UnityEngine;
+using Zenject;
 
 namespace scrbyy.FpsTemplate.UI.MenuOpeners
 {
-    public class DeathMenuOpener : PauseMenuOpener
+    public class DeathMenuOpener : MenuOpener
     {
         [SerializeField] private CharacterHealth _playerHealth;
+        [SerializeField] private GameObject _hud;
+        [Inject] private Pauser _pauser;
+
+        public override void OpenMenu()
+        {
+            base.OpenMenu();
+            _hud.SetActive(false);
+            _pauser.Pause();
+        }
 
         protected override void Subscribe()
         {
