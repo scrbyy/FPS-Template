@@ -77,7 +77,7 @@ namespace scrbyy.FpsTemplate.UI.HUD
 
         private void UpdateText(int currentAmmo, int reserveAmmo)
         {
-            _ammoText.SetText("{0}/{1}", currentAmmo, reserveAmmo);
+            _ammoText.SetText("{0} / {1}", currentAmmo, reserveAmmo);
         }
     }
 }
