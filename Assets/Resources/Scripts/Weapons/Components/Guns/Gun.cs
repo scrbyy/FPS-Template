@@ -1,5 +1,4 @@
 ﻿using System;
-using UnityEngine;
 using Zenject;
 
 using scrbyy.FpsTemplate.Weapons.AttackMethods;
@@ -10,6 +9,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
     {
         public event Action OnReloadStart;
         public event Action<int, int> OnAmmoChanged;
+        public event Action OnNoAmmoLeft;
 
         public int CurrentAmmo => _reloader.CurrentAmmo;
         public int ReserveAmmo => _reloader.ReserveAmmo;
@@ -22,11 +22,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         {
             base.Initialize();
 
-            if (_data is not GunData gunData)
-            {
-                Debug.LogError("Wrong data asset!");
-                return;
-            }
+            if (_data is not GunData gunData) return;
 
             if (_attacker == null && _reloader == null)
             {
@@ -37,9 +33,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             _reloader.Initialize();
             _attacker.Initialize();
 
-            _reloader.OnReloadEnd += NotifyUpdateAmmo;
-            _reloader.OnReloadStart += NotifyReloadStart;
-
+            SubscribeReloaderEvents();
             SubscribeAttackerEvents();
 
             NotifyUpdateAmmo();
@@ -52,8 +46,8 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             if (_reloader != null)
             {
                 _reloader.Deinitialize();
-                _reloader.OnReloadEnd -= NotifyUpdateAmmo;
-                _reloader.OnReloadStart -= NotifyReloadStart;
+                UnsubscribeReloaderEvents();
+
             }
 
             if (_attacker != null)
@@ -77,7 +71,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             if (_attacker != null && _reloader != null)
             {
                 _attacker.OnAttack += NotifyAttack;
-                _attacker.OnAttack += _reloader.UseBullet;
+                _attacker.OnAttack += _reloader.TryUseBullet;
                 _attacker.OnAttack += NotifyUpdateAmmo;
                 _attacker.OnHit += HandleAttackerHit;
             }
@@ -88,9 +82,29 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             if (_attacker != null && _reloader != null)
             {
                 _attacker.OnAttack -= NotifyAttack;
-                _attacker.OnAttack -= _reloader.UseBullet;
+                _attacker.OnAttack -= _reloader.TryUseBullet;
                 _attacker.OnAttack -= NotifyUpdateAmmo;
                 _attacker.OnHit -= HandleAttackerHit;
+            }
+        }
+
+        protected void SubscribeReloaderEvents()
+        {
+            if (_reloader != null)
+            {
+                _reloader.OnReloadEnd += NotifyUpdateAmmo;
+                _reloader.OnReloadStart += NotifyReloadStart;
+                _reloader.OnNoAmmoLeft += NotifyNoAmmo;
+            }
+        }
+
+        protected void UnsubscribeReloaderEvents()
+        {
+            if (_reloader != null)
+            {
+                _reloader.OnReloadEnd -= NotifyUpdateAmmo;
+                _reloader.OnReloadStart -= NotifyReloadStart;
+                _reloader.OnNoAmmoLeft -= NotifyNoAmmo;
             }
         }
 
@@ -102,6 +116,11 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         private void NotifyReloadStart()
         {
             OnReloadStart?.Invoke();
+        }
+
+        private void NotifyNoAmmo()
+        {
+            OnNoAmmoLeft?.Invoke();
         }
     }
 }
