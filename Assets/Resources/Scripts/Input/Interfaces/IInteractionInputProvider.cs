@@ -4,6 +4,6 @@ namespace scrbyy.FpsTemplate.InputSystem.Interfaces
 {
     public interface IInteractionInputProvider
     {
-        public event Action OnInteractStarted;
+        event Action OnInteractStarted;
     }
 }

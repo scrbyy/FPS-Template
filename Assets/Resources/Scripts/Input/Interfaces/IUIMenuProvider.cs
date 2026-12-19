@@ -4,7 +4,7 @@ namespace scrbyy.FpsTemplate.InputSystem.Interfaces
 {
     public interface IUIMenuProvider
     {
-        public event Action OnDebugMenuToggled;
-        public event Action OnPauseMenuToggled;
+        event Action OnDebugMenuToggled;
+        event Action OnPauseMenuToggled;
     }
 }

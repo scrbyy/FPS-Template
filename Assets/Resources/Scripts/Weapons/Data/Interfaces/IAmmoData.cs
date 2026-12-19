@@ -2,12 +2,12 @@
 {
     public interface IAmmoData
     {
-        public int StartAmmo { get; }
+        int StartAmmo { get; }
 
-        public int MagazineSize { get; }
+        int MagazineSize { get; }
 
-        public int ReserveAmmo { get; }
+        int ReserveAmmo { get; }
 
-        public float ReloadDuration { get; }
+        float ReloadDuration { get; }
     }
 }

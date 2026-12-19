@@ -2,10 +2,10 @@
 {
     public interface IStatData
     {
-        public float ReloadDuration { get; }
+        float ReloadDuration { get; }
 
-        public float AfterAttackDelay { get; }
+        float AfterAttackDelay { get; }
 
-        public FireMode FireMode { get; }
+        FireMode FireMode { get; }
     }
 }

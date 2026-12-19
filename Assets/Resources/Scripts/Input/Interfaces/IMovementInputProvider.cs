@@ -5,13 +5,13 @@ namespace scrbyy.FpsTemplate.InputSystem.Interfaces
 {
     public interface IMovementInputProvider
     {
-        public Vector2 MoveInput { get; }
+        Vector2 MoveInput { get; }
 
-        public event Action OnJumpStarted;
+        event Action OnJumpStarted;
 
-        public event Action OnRunStarted;
-        public event Action OnRunReleased;
+        event Action OnRunStarted;
+        event Action OnRunReleased;
 
-        public event Action OnDashStarted;
+        event Action OnDashStarted;
     }
 }
