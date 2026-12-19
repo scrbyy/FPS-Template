@@ -13,6 +13,7 @@ namespace scrbyy.FpsTemplate.Installers
         {
             Container.Bind<IGameState>().To<GameplayState>().AsSingle();
             Container.Bind<IGameState>().To<PauseState>().AsSingle();
+            Container.Bind<IGameState>().To<DeathState>().AsSingle();
 
             Container.Bind<GameFSM>().FromInstance(_gameFSM).AsSingle().NonLazy();
         }

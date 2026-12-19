@@ -1,7 +1,7 @@
 ﻿using scrbyy.FpsTemplate.Characters.Damage;
 using scrbyy.FpsTemplate.GameCycle;
 using Zenject;
-
+using UnityEngine;
 namespace scrbyy.FpsTemplate.Characters.Stats
 {
     public class CharacterHealth : CharacterStat, IDamageable
@@ -15,8 +15,8 @@ namespace scrbyy.FpsTemplate.Characters.Stats
 
         protected override void HandleEmptyValue()
         {
-            base.HandleEmptyValue();
-            _gameFSM.SetState<PauseState>();
+            _gameFSM.SetState<DeathState>();
+            base.HandleEmptyValue();      
         }
     }
 }
