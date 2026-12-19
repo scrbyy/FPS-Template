@@ -743,6 +743,12 @@ MonoBehaviour:
     _isPitchRandomized: 0
     _pitchMin: 1
     _pitchMax: 1
+  _noAmmoSound:
+    _clip: {fileID: 0}
+    _volume: 0
+    _isPitchRandomized: 0
+    _pitchMin: 0
+    _pitchMax: 0
   _gun: {fileID: 30990239}
 --- !u!1 &32322474
 GameObject:
@@ -51090,6 +51096,12 @@ MonoBehaviour:
     _isPitchRandomized: 0
     _pitchMin: 0
     _pitchMax: 0
+  _noAmmoSound:
+    _clip: {fileID: 8300000, guid: 1cdb9df2458d3214aaca58610f77ebba, type: 3}
+    _volume: 1
+    _isPitchRandomized: 0
+    _pitchMin: 1
+    _pitchMax: 1
   _gun: {fileID: 5444888314268869643}
 --- !u!1 &5527469117763098429
 GameObject:

@@ -1,7 +1,6 @@
-﻿using System;
+﻿using scrbyy.FpsTemplate.Weapons.AttackMethods;
+using System;
 using Zenject;
-
-using scrbyy.FpsTemplate.Weapons.AttackMethods;
 
 namespace scrbyy.FpsTemplate.Weapons.Guns
 {
@@ -66,45 +65,18 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             }
         }
 
-        protected override void SubscribeAttackerEvents()
+        public void HandleAttack()
         {
-            if (_attacker != null && _reloader != null)
+            if (_reloader.HasAmmo())
             {
-                _attacker.OnAttack += NotifyAttack;
-                _attacker.OnAttack += _reloader.TryUseBullet;
-                _attacker.OnAttack += NotifyUpdateAmmo;
-                _attacker.OnHit += HandleAttackerHit;
+                NotifyAttack();
+                _reloader.UseBullet();
+                NotifyUpdateAmmo();
             }
-        }
-
-        protected override void UnsubscribeAttackerEvents()
-        {
-            if (_attacker != null && _reloader != null)
+            else
             {
-                _attacker.OnAttack -= NotifyAttack;
-                _attacker.OnAttack -= _reloader.TryUseBullet;
-                _attacker.OnAttack -= NotifyUpdateAmmo;
-                _attacker.OnHit -= HandleAttackerHit;
-            }
-        }
-
-        protected void SubscribeReloaderEvents()
-        {
-            if (_reloader != null)
-            {
-                _reloader.OnReloadEnd += NotifyUpdateAmmo;
-                _reloader.OnReloadStart += NotifyReloadStart;
-                _reloader.OnNoAmmoLeft += NotifyNoAmmo;
-            }
-        }
-
-        protected void UnsubscribeReloaderEvents()
-        {
-            if (_reloader != null)
-            {
-                _reloader.OnReloadEnd -= NotifyUpdateAmmo;
-                _reloader.OnReloadStart -= NotifyReloadStart;
-                _reloader.OnNoAmmoLeft -= NotifyNoAmmo;
+                OnNoAmmoLeft?.Invoke();
+                _attacker.StopAttack();
             }
         }
 
@@ -118,9 +90,40 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             OnReloadStart?.Invoke();
         }
 
-        private void NotifyNoAmmo()
+        protected override void SubscribeAttackerEvents()
         {
-            OnNoAmmoLeft?.Invoke();
+            if (_attacker != null)
+            {
+                _attacker.OnAttack += HandleAttack;
+                _attacker.OnHit += HandleAttackerHit;
+            }
+        }
+
+        protected override void UnsubscribeAttackerEvents()
+        {
+            if (_attacker != null)
+            {
+                _attacker.OnAttack -= HandleAttack;
+                _attacker.OnHit -= HandleAttackerHit;
+            }
+        }
+
+        protected void SubscribeReloaderEvents()
+        {
+            if (_reloader != null)
+            {
+                _reloader.OnReloadEnd += NotifyUpdateAmmo;
+                _reloader.OnReloadStart += NotifyReloadStart;
+            }
+        }
+
+        protected void UnsubscribeReloaderEvents()
+        {
+            if (_reloader != null)
+            {
+                _reloader.OnReloadEnd -= NotifyUpdateAmmo;
+                _reloader.OnReloadStart -= NotifyReloadStart;
+            }
         }
     }
 }

@@ -11,16 +11,12 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         public event Action OnReloadStart;
         public event Action OnReloadEnd;
 
-        public event Action OnNoAmmoLeft;
-
         public int CurrentAmmo => _currentAmmo;
         public int ReserveAmmo => _reserveAmmo;
-        public bool IsReloading => _isReloading;
 
         private int _currentAmmo;
         private int _reserveAmmo;
         private bool _isReloading;
-        private bool _hasAmmo;
 
         private CancellationTokenSource _reloadCts;
         private IAmmoData _ammoData;
@@ -35,7 +31,6 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         public void Initialize()
         {
             _isReloading = false;
-            _hasAmmo = true;
 
             _reloadCts = new CancellationTokenSource();
         }
@@ -57,20 +52,20 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             ReloadTask().Forget();
         }
 
-        public void TryUseBullet()
+        public void UseBullet()
         {
-            if (_currentAmmo == 0)
-            {
-                OnNoAmmoLeft?.Invoke();
-                _hasAmmo = false;
-            }
-            else
-                _currentAmmo--;
+            if(_currentAmmo == 0) return;
+            _currentAmmo--;
+        }
+
+        public bool HasAmmo()
+        {
+            return _currentAmmo > 0;
         }
 
         public bool CanShoot()
         {
-            return _isReloading == false && _hasAmmo == true;
+            return _isReloading == false;
         }
 
         private async UniTaskVoid ReloadTask()
@@ -90,8 +85,6 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
                 _currentAmmo += amountToReload;
                 _reserveAmmo -= amountToReload;
-
-                _hasAmmo = true;
 
                 OnReloadEnd?.Invoke();
             }
