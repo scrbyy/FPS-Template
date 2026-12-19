@@ -6,12 +6,8 @@ namespace scrbyy.FpsTemplate.Weapons.Effects
     [RequireComponent(typeof(AudioSource))]
     public abstract class WeaponSound : MonoBehaviour
     {
-        [Header("Settings")]
+        [Header("References")]
         [SerializeField] protected AudioMixerGroup _mixerGroup;
-
-        [Header("Sound Library")]
-        [SerializeField] protected SoundSystem.Sound _attackSound;
-        [SerializeField] protected SoundSystem.Sound _openSound;
 
         protected Weapon Weapon { get; set; }
 
@@ -20,7 +16,7 @@ namespace scrbyy.FpsTemplate.Weapons.Effects
         private System.Action _playAttackSound;
         private System.Action _playOpenSound;
 
-        protected virtual void Awake()
+        protected virtual void Initialize(WeaponData weaponData)
         {
             _audioSource = GetComponent<AudioSource>();
 
@@ -28,8 +24,8 @@ namespace scrbyy.FpsTemplate.Weapons.Effects
 
             if (_mixerGroup != null) _audioSource.outputAudioMixerGroup = _mixerGroup;
 
-            _playAttackSound = () => PlaySound(_attackSound);
-            _playOpenSound = () => PlaySound(_openSound);
+            _playAttackSound = () => PlaySound(weaponData.AttackSound);
+            _playOpenSound = () => PlaySound(weaponData.OpenSound);
         }
 
         protected void PlaySound(SoundSystem.Sound sound)

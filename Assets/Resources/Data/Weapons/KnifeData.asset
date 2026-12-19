@@ -29,4 +29,16 @@ MonoBehaviour:
       m_Bits: 512
   _speedMultiplier: 1
   _openDelay: 0.25
+  _attackSound:
+    _clip: {fileID: 8300000, guid: d4e84b4d87bdb1b40aab208be0ba4fef, type: 3}
+    _volume: 1
+    _isPitchRandomized: 0
+    _pitchMin: 1
+    _pitchMax: 1
+  _openSound:
+    _clip: {fileID: 8300000, guid: edc90db947e3423488c6722cf7e0756d, type: 3}
+    _volume: 1
+    _isPitchRandomized: 0
+    _pitchMin: 1
+    _pitchMax: 1
   _staminaCost: 5

@@ -29,6 +29,30 @@ MonoBehaviour:
       m_Bits: 0
   _speedMultiplier: 0.98
   _openDelay: 0.25
+  _attackSound:
+    _clip: {fileID: 8300000, guid: 30c08a3f7a74af8478c17370b978804d, type: 3}
+    _volume: 1
+    _isPitchRandomized: 0
+    _pitchMin: 1
+    _pitchMax: 1
+  _openSound:
+    _clip: {fileID: 8300000, guid: b57d1e81f6186194c92d2d0714a5cdf1, type: 3}
+    _volume: 1
+    _isPitchRandomized: 0
+    _pitchMin: 1
+    _pitchMax: 1
+  _noAmmoSound:
+    _clip: {fileID: 0}
+    _volume: 1
+    _isPitchRandomized: 0
+    _pitchMin: 1
+    _pitchMax: 1
+  _reloadSound:
+    _clip: {fileID: 8300000, guid: 86507369a7e70f345b8c084eec959575, type: 3}
+    _volume: 1
+    _isPitchRandomized: 0
+    _pitchMin: 1
+    _pitchMax: 1
   _distanceDamageMultiplier: 0.95
   _damageDecreasingStep: 10
   _startAmmo: 12

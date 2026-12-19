@@ -8,10 +8,11 @@ namespace scrbyy.FpsTemplate.Weapons.Knifes.Effects
     {
         [Header("References")]
         [SerializeField] private Knife _knife;
+        [SerializeField] private KnifeData _knifeData;
 
-        protected override void Awake()
+        protected void Awake()
         {
-            base.Awake();
+            Initialize(_knifeData);
             Weapon = _knife;
         }
 

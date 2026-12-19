@@ -725,31 +725,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mixerGroup: {fileID: 926042645782760026, guid: 8790e9c58ba486a408a6af1f565dd036, type: 2}
-  _attackSound:
-    _clip: {fileID: 8300000, guid: 30c08a3f7a74af8478c17370b978804d, type: 3}
-    _volume: 1
-    _isPitchRandomized: 0
-    _pitchMin: 1
-    _pitchMax: 1.1
-  _openSound:
-    _clip: {fileID: 8300000, guid: b57d1e81f6186194c92d2d0714a5cdf1, type: 3}
-    _volume: 1
-    _isPitchRandomized: 0
-    _pitchMin: 1
-    _pitchMax: 1
-  _reloadSound:
-    _clip: {fileID: 8300000, guid: 86507369a7e70f345b8c084eec959575, type: 3}
-    _volume: 1
-    _isPitchRandomized: 0
-    _pitchMin: 1
-    _pitchMax: 1
-  _noAmmoSound:
-    _clip: {fileID: 0}
-    _volume: 0
-    _isPitchRandomized: 0
-    _pitchMin: 0
-    _pitchMax: 0
   _gun: {fileID: 30990239}
+  _gunData: {fileID: 11400000, guid: f6ed92eca35ad1945bd05ced4a1697cd, type: 2}
 --- !u!1 &32322474
 GameObject:
   m_ObjectHideFlags: 0
@@ -19553,19 +19530,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mixerGroup: {fileID: 926042645782760026, guid: 8790e9c58ba486a408a6af1f565dd036, type: 2}
-  _attackSound:
-    _clip: {fileID: 8300000, guid: d4e84b4d87bdb1b40aab208be0ba4fef, type: 3}
-    _volume: 1
-    _isPitchRandomized: 0
-    _pitchMin: 1
-    _pitchMax: 1
-  _openSound:
-    _clip: {fileID: 8300000, guid: edc90db947e3423488c6722cf7e0756d, type: 3}
-    _volume: 1
-    _isPitchRandomized: 0
-    _pitchMin: 1
-    _pitchMax: 1
   _knife: {fileID: 848882174}
+  _knifeData: {fileID: 11400000, guid: 5f6b9ea6783e70a418cc8797c03a5680, type: 2}
 --- !u!43 &857036695
 Mesh:
   m_ObjectHideFlags: 0
@@ -51078,31 +51044,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mixerGroup: {fileID: 926042645782760026, guid: 8790e9c58ba486a408a6af1f565dd036, type: 2}
-  _attackSound:
-    _clip: {fileID: 8300000, guid: 71b82dd0afe4bb543b36775c7fc58295, type: 3}
-    _volume: 1
-    _isPitchRandomized: 1
-    _pitchMin: 1
-    _pitchMax: 1.1
-  _openSound:
-    _clip: {fileID: 8300000, guid: b9f7d20e86077a84fa5706ef604f6445, type: 3}
-    _volume: 1
-    _isPitchRandomized: 0
-    _pitchMin: 0
-    _pitchMax: 0
-  _reloadSound:
-    _clip: {fileID: 8300000, guid: b085cdb85fa19714ba9732b6c45e5e99, type: 3}
-    _volume: 1
-    _isPitchRandomized: 0
-    _pitchMin: 0
-    _pitchMax: 0
-  _noAmmoSound:
-    _clip: {fileID: 8300000, guid: 1cdb9df2458d3214aaca58610f77ebba, type: 3}
-    _volume: 1
-    _isPitchRandomized: 0
-    _pitchMin: 1
-    _pitchMax: 1
   _gun: {fileID: 5444888314268869643}
+  _gunData: {fileID: 11400000, guid: eb902cd4769b70a468a621e48db74f09, type: 2}
 --- !u!1 &5527469117763098429
 GameObject:
   m_ObjectHideFlags: 0
