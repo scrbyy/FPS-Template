@@ -4,10 +4,12 @@ using scrbyy.FpsTemplate.Weapons.Data;
 using scrbyy.FpsTemplate.Weapons.AttackMethods;
 using scrbyy.FpsTemplate.Weapons.Data.Interfaces;
 using scrbyy.FpsTemplate.Characters.Player.Movement;
+using scrbyy.FpsTemplate.SoundSystem;
+using scrbyy.FpsTemplate.Weapons.Data.Interfaces.Sound;
 
 namespace scrbyy.FpsTemplate.Weapons
 {
-    public class WeaponData : ScriptableObject, ISpeedModifier, IAttackData
+    public class WeaponData : ScriptableObject, ISpeedModifier, IAttackData, IWeaponSoundData
     {
         public float Damage => _damage;
         public float SpeedMultiplier => _speedMultiplier;
@@ -16,7 +18,11 @@ namespace scrbyy.FpsTemplate.Weapons
         public float AfterAttackDelay => _afterAttackDelay;
         public AttackType AttackMethod => _attackMethod;
 
-        [Header("Attack Settings")]
+        public Sound AttackSound => _attackSound;
+
+        public Sound OpenSound => _openSound;
+
+        [Header("Attack")]
         [SerializeField] private float _damage;
         [SerializeField] private float _afterAttackDelay;
 
@@ -26,7 +32,7 @@ namespace scrbyy.FpsTemplate.Weapons
         [Space]
         [SerializeField] private AttackType _attackMethod;
 
-        [Header("Attack Method Settings")]
+        [Header("Attack Method")]
         [SerializeField] private RaycastMethodData _raycastParams;
         [SerializeField] private SpherecastMethodData _spherecastParams;
 
@@ -35,6 +41,10 @@ namespace scrbyy.FpsTemplate.Weapons
 
         [Header("Timings")]
         [SerializeField] private float _openDelay;
+
+        [Header("Sound")]
+        [SerializeField] private Sound _attackSound;
+        [SerializeField] private Sound _openSound;
 
         public AttackMethodData GetAttackConfig()
         {
