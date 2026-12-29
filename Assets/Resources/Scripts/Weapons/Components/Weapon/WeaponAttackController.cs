@@ -1,38 +1,29 @@
-﻿using Cysharp.Threading.Tasks;
-using scrbyy.FpsTemplate.Weapons.AttackMethods;
+﻿using System;
+using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+
 using scrbyy.FpsTemplate.Weapons.Data;
 using scrbyy.FpsTemplate.Weapons.Data.Interfaces;
-using scrbyy.FpsTemplate.Weapons.Hit;
-using System;
-using System.Threading;
-using UnityEngine;
 
 namespace scrbyy.FpsTemplate.Weapons
 {
-    public abstract class WeaponAttacker
+    public class WeaponAttackController
     {
-        public event Action OnAttack;
-        public event Action<HitData> OnHit;
+        public event Action ReadyToAttack;
 
         public bool IsAutoAttacking => _isAutoAttacking;
-        protected bool _isAutoAttacking;
 
         protected readonly IAttackData _attackData;
-        protected IAttackMethod _attackMethod;
-        protected HitHandler _hitHandler;
+
+        protected float _lastAttackTime = float.NegativeInfinity;
+        protected bool _isAutoAttacking;
 
         protected CancellationTokenSource _attackCts;
-        protected float _lastAttackTime = float.NegativeInfinity;
 
-        public WeaponAttacker(
-            AttackMethodData attackConfig,
-            Transform origin,
-            IAttackData attackData,
-            AttackMethodFactory attackFactory)
+        public WeaponAttackController(IAttackData attackData)
         {
             _attackData = attackData;
-            _attackMethod = attackFactory.Create(attackConfig, origin);
-            _hitHandler = new HitHandler();
         }
 
         public virtual async UniTask StartAttack()
@@ -103,20 +94,11 @@ namespace scrbyy.FpsTemplate.Weapons
             return _attackData.FireMode == FireMode.Automatic;
         }
 
-        protected virtual float CalculateDamage(HitData hitData) => _attackData.Damage;
-
         protected virtual void SingleAttack()
         {
             _lastAttackTime = Time.time;
 
-            OnAttack?.Invoke();
-            HitData hitData = _attackMethod.Execute();
-
-            if (hitData.IsHit)
-            {
-                OnHit?.Invoke(hitData);
-                _hitHandler.HandleHit(hitData, CalculateDamage(hitData));
-            }
+            ReadyToAttack?.Invoke();
         }
 
         private async UniTask ExecuteSingleAttackWithCooldown()

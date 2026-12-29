@@ -3,6 +3,7 @@ using UnityEngine;
 
 using scrbyy.FpsTemplate.Characters.Stats;
 using scrbyy.FpsTemplate.Weapons.AttackMethods;
+using scrbyy.FpsTemplate.Weapons.Guns;
 
 namespace scrbyy.FpsTemplate.Weapons.Knifes
 {
@@ -18,15 +19,16 @@ namespace scrbyy.FpsTemplate.Weapons.Knifes
         {
             base.Initialize();
 
-            _attacker = new KnifeAttacker(_data.GetAttackConfig(), _origin, _data, _attackMethodFactory);
-            _attacker.Initialize();
+            _attackController = new WeaponAttackController(_knifeData);
+            _attackExecuter = new WeaponAttackExecuter(_attackMethodFactory, _knifeData.GetAttackConfig(), _origin, _knifeData);
+            _attackController.Initialize();
             SubscribeAttackerEvents();
         }
 
         public override void Deinitialize()
         {
             base.Deinitialize();
-            _attacker.Deinitialize();
+            _attackController.Deinitialize();
             UnsubscribeAttackerEvents();
         }
 

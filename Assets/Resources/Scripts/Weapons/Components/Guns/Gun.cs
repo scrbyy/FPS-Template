@@ -23,14 +23,15 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
             if (_data is not GunData gunData) return;
 
-            if (_attacker == null && _reloader == null)
+            if (_attackController == null && _reloader == null)
             {
                 _reloader = new GunReloader(gunData);
-                _attacker = new GunAttacker(_origin, _reloader.CanShoot, gunData, gunData, _attackMethodFactory);
+                _attackController = new WeaponAttackController(gunData);
+                _attackExecuter = new GunAttackExecuter(gunData, _attackMethodFactory, gunData.GetAttackConfig(), _origin, gunData);
             }
 
             _reloader.Initialize();
-            _attacker.Initialize();
+            _attackController.Initialize();
 
             SubscribeReloaderEvents();
             SubscribeAttackerEvents();
@@ -46,12 +47,11 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             {
                 _reloader.Deinitialize();
                 UnsubscribeReloaderEvents();
-
             }
 
-            if (_attacker != null)
+            if (_attackController != null)
             {
-                _attacker.Deinitialize();
+                _attackController.Deinitialize();
                 UnsubscribeAttackerEvents();
             }
         }
@@ -59,24 +59,25 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         public void Reload()
         {
             if (!_isOpened) return;
-            if (!_attacker.IsAutoAttacking)
+            if (!_attackController.IsAutoAttacking)
             {
                 _reloader.Reload();
             }
         }
 
-        public void HandleAttack()
+        protected override void HandleAttack()
         {
             if (_reloader.HasAmmo())
             {
-                NotifyAttack();
+                _attackExecuter.ExecuteAttack();
                 _reloader.UseBullet();
+                NotifyAttack();
                 NotifyUpdateAmmo();
             }
             else
             {
                 OnNoAmmoLeft?.Invoke();
-                _attacker.StopAttack();
+                _attackController.StopAttack();
             }
         }
 
@@ -92,19 +93,19 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
         protected override void SubscribeAttackerEvents()
         {
-            if (_attacker != null)
+            if (_attackController != null)
             {
-                _attacker.OnAttack += HandleAttack;
-                _attacker.OnHit += HandleAttackerHit;
+                _attackController.ReadyToAttack += HandleAttack;
+                _attackExecuter.OnHit += HandleAttackerHit;
             }
         }
 
         protected override void UnsubscribeAttackerEvents()
         {
-            if (_attacker != null)
+            if (_attackController != null)
             {
-                _attacker.OnAttack -= HandleAttack;
-                _attacker.OnHit -= HandleAttackerHit;
+                _attackController.ReadyToAttack -= HandleAttack;
+                _attackExecuter.OnHit -= HandleAttackerHit;
             }
         }
 

@@ -21,7 +21,9 @@ namespace scrbyy.FpsTemplate.Weapons
 
         protected CancellationTokenSource _openCts;
         protected WeaponSpeedModifier _speedModifier;
-        protected WeaponAttacker _attacker;
+        protected WeaponAttackController _attackController;
+
+        protected WeaponAttackExecuter _attackExecuter;
 
         protected bool _isOpened;
 
@@ -35,6 +37,7 @@ namespace scrbyy.FpsTemplate.Weapons
             OpenDelay(_data.OpenDelay).Forget();
 
             _speedModifier = new WeaponSpeedModifier(_data.SpeedMultiplier);
+
             _ownerSpeedHandler.AddModifier(_speedModifier);
         }
 
@@ -54,13 +57,19 @@ namespace scrbyy.FpsTemplate.Weapons
         public virtual void Attack()
         {
             if (!_isOpened) return;
-            _attacker?.StartAttack().Forget();
+            _attackController?.StartAttack().Forget();
         }
 
         public virtual void StopAttack()
         {
-            _attacker?.StopAttack();
+            _attackController?.StopAttack();
             NotifyAttackStopped();
+        }
+
+        protected virtual void HandleAttack()
+        {
+            _attackExecuter?.ExecuteAttack();
+            NotifyAttack();
         }
 
         protected async UniTask OpenDelay(float openTime)
@@ -75,19 +84,19 @@ namespace scrbyy.FpsTemplate.Weapons
 
         protected virtual void SubscribeAttackerEvents()
         {
-            if (_attacker != null)
+            if (_attackController != null)
             {
-                _attacker.OnAttack += NotifyAttack;
-                _attacker.OnHit += HandleAttackerHit;
+                _attackController.ReadyToAttack += HandleAttack;
+                _attackExecuter.OnHit += HandleAttackerHit;
             }
         }
 
         protected virtual void UnsubscribeAttackerEvents()
         {
-            if (_attacker != null)
+            if (_attackController != null)
             {
-                _attacker.OnAttack -= NotifyAttack;
-                _attacker.OnHit -= HandleAttackerHit;
+                _attackController.ReadyToAttack -= HandleAttack;
+                _attackExecuter.OnHit -= HandleAttackerHit;
             }
         }
 

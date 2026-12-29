@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 using scrbyy.FpsTemplate.Weapons.Hit;
 using scrbyy.FpsTemplate.Weapons.AttackMethods;
@@ -7,26 +6,18 @@ using scrbyy.FpsTemplate.Weapons.Data.Interfaces;
 
 namespace scrbyy.FpsTemplate.Weapons.Guns
 {
-    public class GunAttacker : WeaponAttacker
+    public class GunAttackExecuter : WeaponAttackExecuter
     {
-        private readonly Func<bool> _canShootPredicate;
         private readonly IDistanceAttackData _distanceAttackData;
 
-        public GunAttacker(
-            Transform origin,
-            Func<bool> canShootPredicate,
+        public GunAttackExecuter(
             IDistanceAttackData distanceAttackData,
-            WeaponData weaponData,
-            AttackMethodFactory attackFactory)
-            : base(weaponData.GetAttackConfig(), origin, weaponData, attackFactory)
+            AttackMethodFactory attackMethodFactory,
+            AttackMethodData attackMethodData,
+            Transform origin,
+            IAttackData attackData) : base(attackMethodFactory, attackMethodData, origin, attackData)
         {
             _distanceAttackData = distanceAttackData;
-            _canShootPredicate = canShootPredicate;
-        }
-
-        protected override bool CanAttack()
-        {
-            return base.CanAttack() && (_canShootPredicate == null || _canShootPredicate());
         }
 
         protected override float CalculateDamage(HitData hitData)
