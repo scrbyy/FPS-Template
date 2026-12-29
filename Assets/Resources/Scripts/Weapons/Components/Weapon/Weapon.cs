@@ -56,7 +56,7 @@ namespace scrbyy.FpsTemplate.Weapons
 
         public virtual void Attack()
         {
-            if (!_isOpened) return;
+            if (_isOpened == false) return;
             _attackController?.StartAttack().Forget();
         }
 

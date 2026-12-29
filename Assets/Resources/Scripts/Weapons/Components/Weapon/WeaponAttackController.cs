@@ -29,6 +29,17 @@ namespace scrbyy.FpsTemplate.Weapons
             _canAttack = canAttack;
         }
 
+        public virtual void Initialize()
+        {
+            _attackCts = new CancellationTokenSource();
+        }
+
+        public virtual void Deinitialize()
+        {
+            StopAttack();
+            _attackCts?.Dispose();
+        }
+
         public virtual async UniTask StartAttack()
         {
             if (_isAutoAttacking || !_canAttack()) return;
@@ -77,17 +88,6 @@ namespace scrbyy.FpsTemplate.Weapons
                 _isAutoAttacking = false;
                 _attackCts?.Cancel();
             }
-        }
-
-        public virtual void Initialize()
-        {
-            _attackCts = new CancellationTokenSource();
-        }
-
-        public virtual void Deinitialize()
-        {
-            StopAttack();
-            _attackCts?.Dispose();
         }
 
         protected virtual bool CanAutoAttack()

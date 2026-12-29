@@ -59,8 +59,8 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
         public void Reload()
         {
-            if (!_isOpened) return;
-            if (!_attackController.IsAutoAttacking)
+            if (_isOpened == false) return;
+            if (_attackController.IsAutoAttacking == false)
             {
                 _reloader.Reload();
             }
