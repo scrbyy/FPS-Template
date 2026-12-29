@@ -1,7 +1,7 @@
 using System;
-using System.Collections.Generic;
-using UnityEngine;
 using Zenject;
+using UnityEngine;
+using System.Collections.Generic;
 
 namespace scrbyy.FpsTemplate.GameCycle
 {
@@ -30,8 +30,10 @@ namespace scrbyy.FpsTemplate.GameCycle
 
         public void SetState<TState>() where TState : IGameState
         {
+            if (CurrentState == _states[typeof(DeathState)]) return;
             var type = typeof(TState);
-            if (!_states.TryGetValue(type, out var newState))
+
+            if (_states.TryGetValue(type, out var newState) == false)
             {
                 return;
             }

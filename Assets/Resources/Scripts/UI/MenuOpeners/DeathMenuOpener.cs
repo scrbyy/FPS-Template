@@ -1,13 +1,16 @@
-using scrbyy.FpsTemplate.Characters.Stats;
+using Zenject;
 using UnityEngine;
+
+using scrbyy.FpsTemplate.GameCycle;
 
 namespace scrbyy.FpsTemplate.UI.MenuOpeners
 {
     public class DeathMenuOpener : MenuOpener
     {
-        [SerializeField] private CharacterHealth _playerHealth;
         [SerializeField] private GameObject _hud;
 
+        [Inject] private GameFSM _gameFSM;
+        
         public override void OpenMenu()
         {
             base.OpenMenu();
@@ -16,12 +19,17 @@ namespace scrbyy.FpsTemplate.UI.MenuOpeners
 
         protected override void Subscribe()
         {
-            _playerHealth.OnValueExhausted += OpenMenu;
+            _gameFSM.OnStateChanged += HandleStateChanged;
         }
 
         protected override void Unsubscribe()
         {
-            _playerHealth.OnValueExhausted -= OpenMenu;
+            _gameFSM.OnStateChanged -= HandleStateChanged;
+        }
+
+        private void HandleStateChanged(IGameState currentState)
+        {
+            if (currentState is DeathState) OpenMenu();
         }
     }
 }

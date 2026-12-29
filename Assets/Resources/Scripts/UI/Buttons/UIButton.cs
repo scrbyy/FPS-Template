@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace scrbyy.FpsTemplate.UI.Buttons
@@ -6,9 +7,14 @@ namespace scrbyy.FpsTemplate.UI.Buttons
     [RequireComponent(typeof(Button))]
     public abstract class UIButton : MonoBehaviour
     {
+        public event Action OnButtonClickedEvent;
+
         [SerializeField] protected Button _button;
 
-        protected abstract void OnButtonClicked();
+        protected virtual void OnButtonClicked()
+        {
+            OnButtonClickedEvent?.Invoke();
+        }
 
         private void Awake()
         {
