@@ -4,7 +4,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 {
     public interface IAmmoHolder
     {
-        event Action<int, int> OnAmmoChanged;
+        event Action AmmoChanged;
         int CurrentAmmo { get; }
         int ReserveAmmo { get; }
     }

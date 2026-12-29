@@ -7,12 +7,17 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 {
     public class Gun : Weapon, IAmmoHolder
     {
-        public event Action OnReloadStart;
-        public event Action<int, int> OnAmmoChanged;
-        public event Action OnNoAmmoLeft;
+        public event Action ReloadStarted;
+        public event Action ReloadEnded;
+        public event Action ReloadStopped;
+
+        public event Action NoAmmoLeft;
+        public event Action AmmoChanged;
 
         public int CurrentAmmo => _reloader.CurrentAmmo;
         public int ReserveAmmo => _reloader.ReserveAmmo;
+        
+        public float ReloadTime => _reloader.ReloadDuration;
 
         private GunReloader _reloader;
 
@@ -77,19 +82,34 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             }
             else
             {
-                OnNoAmmoLeft?.Invoke();
+                NoAmmoLeft?.Invoke();
                 _attackController.StopAttack();
             }
         }
 
         private void NotifyUpdateAmmo()
         {
-            OnAmmoChanged?.Invoke(_reloader.CurrentAmmo, _reloader.ReserveAmmo);
+            AmmoChanged?.Invoke();
         }
 
         private void NotifyReloadStart()
         {
-            OnReloadStart?.Invoke();
+            ReloadStarted?.Invoke();
+        }
+
+        private void NotifyReloadEnd()
+        {
+            ReloadEnded?.Invoke();
+        }
+
+        private void NotifyReloadStop()
+        {
+            ReloadStopped?.Invoke();
+        }
+
+        protected override bool CanAttack()
+        {
+            return _reloader.IsReloading == false;
         }
 
         protected override void SubscribeAttackEvents()
@@ -114,8 +134,11 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         {
             if (_reloader != null)
             {
-                _reloader.OnReloadEnd += NotifyUpdateAmmo;
-                _reloader.OnReloadStart += NotifyReloadStart;
+                _reloader.ReloadEnded += NotifyUpdateAmmo;
+
+                _reloader.ReloadStarted += NotifyReloadStart;
+                _reloader.ReloadEnded += NotifyReloadEnd;
+                _reloader.ReloadStopped += NotifyReloadStop;
             }
         }
 
@@ -123,14 +146,12 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         {
             if (_reloader != null)
             {
-                _reloader.OnReloadEnd -= NotifyUpdateAmmo;
-                _reloader.OnReloadStart -= NotifyReloadStart;
-            }
-        }
+                _reloader.ReloadEnded -= NotifyUpdateAmmo;
 
-        protected override bool CanAttack()
-        {
-            return _reloader.IsReloading == false;
+                _reloader.ReloadStarted -= NotifyReloadStart;
+                _reloader.ReloadEnded -= NotifyReloadEnd;
+                _reloader.ReloadStopped -= NotifyReloadStop;
+            }
         }
     }
 }

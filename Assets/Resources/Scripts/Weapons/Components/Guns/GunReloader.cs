@@ -8,13 +8,15 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 {
     public class GunReloader
     {
-        public event Action OnReloadStart;
-        public event Action OnReloadEnd;
+        public event Action ReloadStarted;
+        public event Action ReloadEnded;
+        public event Action ReloadStopped;
 
         public bool IsReloading => _isReloading;
 
         public int CurrentAmmo => _currentAmmo;
         public int ReserveAmmo => _reserveAmmo;
+        public float ReloadDuration => _ammoData.ReloadDuration;
 
         private int _currentAmmo;
         private int _reserveAmmo;
@@ -43,6 +45,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             {
                 _isReloading = false;
                 _reloadCts?.Cancel();
+                ReloadStopped?.Invoke();
             }
         }
 
@@ -60,8 +63,6 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             _currentAmmo--;
         }
 
-
-
         public bool HasAmmo()
         {
             return _currentAmmo > 0;
@@ -73,7 +74,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
             ResetCts();
 
-            OnReloadStart?.Invoke();
+            ReloadStarted?.Invoke();
 
             try
             {
@@ -85,11 +86,12 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
                 _currentAmmo += amountToReload;
                 _reserveAmmo -= amountToReload;
 
-                OnReloadEnd?.Invoke();
+                ReloadEnded?.Invoke();
             }
             catch (OperationCanceledException) { }
             finally
             {
+                ReloadStopped?.Invoke();
                 _isReloading = false;
             }
         }

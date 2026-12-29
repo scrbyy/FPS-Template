@@ -26,15 +26,15 @@ namespace scrbyy.FpsTemplate.Weapons.Guns.Effects
         protected override void OnEnable()
         {
             base.OnEnable();
-            _gun.OnReloadStart += _playReloadSound;
-            _gun.OnNoAmmoLeft += _playNoAmmoSound;
+            _gun.ReloadStarted += _playReloadSound;
+            _gun.NoAmmoLeft += _playNoAmmoSound;
         }
 
         protected override void OnDisable()
         {
             base.OnDisable();
-            _gun.OnReloadStart -= _playReloadSound;
-            _gun.OnNoAmmoLeft -= _playNoAmmoSound;
+            _gun.ReloadStarted -= _playReloadSound;
+            _gun.NoAmmoLeft -= _playNoAmmoSound;
         }
     }
 }

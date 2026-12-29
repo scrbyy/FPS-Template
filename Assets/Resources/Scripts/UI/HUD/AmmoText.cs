@@ -46,7 +46,7 @@ namespace scrbyy.FpsTemplate.UI.HUD
                 _currentAmmoWeapon = ammoWeapon;
                 SubscribeToAmmoEvents(_currentAmmoWeapon);
 
-                UpdateText(_currentAmmoWeapon.CurrentAmmo, _currentAmmoWeapon.ReserveAmmo);
+                UpdateText();
             }
             else
             {
@@ -66,18 +66,17 @@ namespace scrbyy.FpsTemplate.UI.HUD
 
         private void SubscribeToAmmoEvents(IAmmoHolder ammoWeapon)
         {
-            ammoWeapon.OnAmmoChanged -= UpdateText;
-            ammoWeapon.OnAmmoChanged += UpdateText;
+            ammoWeapon.AmmoChanged += UpdateText;
         }
 
         private void UnsubscribeFromAmmoEvent(IAmmoHolder ammoWeapon)
         {
-            ammoWeapon.OnAmmoChanged -= UpdateText;
+            ammoWeapon.AmmoChanged -= UpdateText;
         }
 
-        private void UpdateText(int currentAmmo, int reserveAmmo)
+        private void UpdateText()
         {
-            _ammoText.SetText("{0} / {1}", currentAmmo, reserveAmmo);
+            _ammoText.SetText("{0} / {1}", _currentAmmoWeapon.CurrentAmmo, _currentAmmoWeapon.ReserveAmmo);
         }
     }
 }
