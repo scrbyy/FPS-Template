@@ -11,6 +11,8 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         public event Action OnReloadStart;
         public event Action OnReloadEnd;
 
+        public bool IsReloading => _isReloading;
+
         public int CurrentAmmo => _currentAmmo;
         public int ReserveAmmo => _reserveAmmo;
 
@@ -58,7 +60,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             _currentAmmo--;
         }
 
-        public bool IsReloading() => _isReloading;
+
 
         public bool HasAmmo()
         {

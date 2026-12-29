@@ -3,7 +3,6 @@ using UnityEngine;
 
 using scrbyy.FpsTemplate.Characters.Stats;
 using scrbyy.FpsTemplate.Weapons.AttackMethods;
-using scrbyy.FpsTemplate.Weapons.Guns;
 
 namespace scrbyy.FpsTemplate.Weapons.Knifes
 {
@@ -19,25 +18,39 @@ namespace scrbyy.FpsTemplate.Weapons.Knifes
         {
             base.Initialize();
 
-            _attackController = new WeaponAttackController(_knifeData);
-            _attackExecuter = new WeaponAttackExecuter(_attackMethodFactory, _knifeData.GetAttackConfig(), _origin, _knifeData);
+            if (_data is not KnifeData knifeData) return;
+
+            if (_attackController == null && _attackExecuter == null)
+            {
+                _attackController = new WeaponAttackController(_knifeData, CanAttack);
+                _attackExecuter = new WeaponAttackExecuter(_attackMethodFactory, _knifeData.GetAttackConfig(), _origin, _knifeData);
+            }
+
             _attackController.Initialize();
-            SubscribeAttackerEvents();
+
+            SubscribeAttackEvents();
         }
 
         public override void Deinitialize()
         {
             base.Deinitialize();
-            _attackController.Deinitialize();
-            UnsubscribeAttackerEvents();
+
+            if (_attackController != null)
+            {
+                _attackController.Deinitialize();
+                UnsubscribeAttackEvents();
+            }
         }
 
-        public override void Attack()
+        protected override void HandleAttack()
         {
-            if(!_characterStamina.IsEnoughStamina(_knifeData.StaminaCost)) return;
-            if(!_isOpened) return;
-            base.Attack();
+            base.HandleAttack();
             _characterStamina.Decrease(_knifeData.StaminaCost);
+        }
+
+        protected override bool CanAttack()
+        {
+            return _characterStamina.IsEnoughStamina(_knifeData.StaminaCost);
         }
     }
 }

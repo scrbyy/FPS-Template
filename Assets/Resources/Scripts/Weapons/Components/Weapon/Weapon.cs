@@ -72,6 +72,11 @@ namespace scrbyy.FpsTemplate.Weapons
             NotifyAttack();
         }
 
+        protected virtual bool CanAttack()
+        {
+            return true;
+        }
+
         protected async UniTask OpenDelay(float openTime)
         {
             try
@@ -82,7 +87,7 @@ namespace scrbyy.FpsTemplate.Weapons
             catch (OperationCanceledException) { }
         }
 
-        protected virtual void SubscribeAttackerEvents()
+        protected virtual void SubscribeAttackEvents()
         {
             if (_attackController != null)
             {
@@ -91,7 +96,7 @@ namespace scrbyy.FpsTemplate.Weapons
             }
         }
 
-        protected virtual void UnsubscribeAttackerEvents()
+        protected virtual void UnsubscribeAttackEvents()
         {
             if (_attackController != null)
             {

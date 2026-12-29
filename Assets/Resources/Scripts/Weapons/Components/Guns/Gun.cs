@@ -1,7 +1,7 @@
-﻿using Cysharp.Threading.Tasks;
-using scrbyy.FpsTemplate.Weapons.AttackMethods;
-using System;
+﻿using System;
 using Zenject;
+
+using scrbyy.FpsTemplate.Weapons.AttackMethods;
 
 namespace scrbyy.FpsTemplate.Weapons.Guns
 {
@@ -24,18 +24,18 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
             if (_data is not GunData gunData) return;
 
-            if (_attackController == null && _reloader == null)
+            if (_attackController == null && _reloader == null && _attackExecuter == null)
             {
                 _reloader = new GunReloader(gunData);
-                _attackController = new GunAttackController(gunData, _reloader.IsReloading);
+                _attackController = new WeaponAttackController(gunData, CanAttack);
                 _attackExecuter = new GunAttackExecuter(gunData, _attackMethodFactory, gunData.GetAttackConfig(), _origin, gunData);
             }
 
             _reloader.Initialize();
             _attackController.Initialize();
 
-            SubscribeReloaderEvents();
-            SubscribeAttackerEvents();
+            SubscribeReloadEvents();
+            SubscribeAttackEvents();
 
             NotifyUpdateAmmo();
         }
@@ -47,19 +47,14 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             if (_reloader != null)
             {
                 _reloader.Deinitialize();
-                UnsubscribeReloaderEvents();
+                UnsubscribeReloadEvents();
             }
 
             if (_attackController != null)
             {
                 _attackController.Deinitialize();
-                UnsubscribeAttackerEvents();
+                UnsubscribeAttackEvents();
             }
-        }
-
-        public override void Attack()
-        {
-            _attackController.StartAttack().Forget();
         }
 
         public void Reload()
@@ -97,7 +92,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             OnReloadStart?.Invoke();
         }
 
-        protected override void SubscribeAttackerEvents()
+        protected override void SubscribeAttackEvents()
         {
             if (_attackController != null)
             {
@@ -106,7 +101,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             }
         }
 
-        protected override void UnsubscribeAttackerEvents()
+        protected override void UnsubscribeAttackEvents()
         {
             if (_attackController != null)
             {
@@ -115,7 +110,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             }
         }
 
-        protected void SubscribeReloaderEvents()
+        protected void SubscribeReloadEvents()
         {
             if (_reloader != null)
             {
@@ -124,13 +119,18 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             }
         }
 
-        protected void UnsubscribeReloaderEvents()
+        protected void UnsubscribeReloadEvents()
         {
             if (_reloader != null)
             {
                 _reloader.OnReloadEnd -= NotifyUpdateAmmo;
                 _reloader.OnReloadStart -= NotifyReloadStart;
             }
+        }
+
+        protected override bool CanAttack()
+        {
+            return _reloader.IsReloading == false;
         }
     }
 }

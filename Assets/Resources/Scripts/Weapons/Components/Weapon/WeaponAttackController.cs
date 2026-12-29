@@ -19,16 +19,19 @@ namespace scrbyy.FpsTemplate.Weapons
         protected float _lastAttackTime = float.NegativeInfinity;
         protected bool _isAutoAttacking;
 
+        private readonly Func<bool> _canAttack;
+
         protected CancellationTokenSource _attackCts;
 
-        public WeaponAttackController(IAttackData attackData)
+        public WeaponAttackController(IAttackData attackData, Func<bool> canAttack)
         {
             _attackData = attackData;
+            _canAttack = canAttack;
         }
 
         public virtual async UniTask StartAttack()
         {
-            if (_isAutoAttacking || !CanAttack()) return;
+            if (_isAutoAttacking || !_canAttack()) return;
 
             if (!CanAutoAttack())
             {
@@ -43,7 +46,7 @@ namespace scrbyy.FpsTemplate.Weapons
                 float interval = Mathf.Max(0f, _attackData.AfterAttackDelay);
                 float nextAttackTime = Mathf.Max(Time.time, _lastAttackTime + interval);
 
-                while (_isAutoAttacking && CanAttack())
+                while (_isAutoAttacking && _canAttack())
                 {
                     float delay = nextAttackTime - Time.time;
 
@@ -52,7 +55,7 @@ namespace scrbyy.FpsTemplate.Weapons
                         await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: _attackCts.Token);
                     }
 
-                    if (!_isAutoAttacking || !CanAttack()) break;
+                    if (!_isAutoAttacking || !_canAttack()) break;
 
                     SingleAttack();
 
@@ -87,8 +90,6 @@ namespace scrbyy.FpsTemplate.Weapons
             _attackCts?.Dispose();
         }
 
-        protected virtual bool CanAttack() => true;
-
         protected virtual bool CanAutoAttack()
         {
             return _attackData.FireMode == FireMode.Automatic;
@@ -115,7 +116,7 @@ namespace scrbyy.FpsTemplate.Weapons
                     await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: _attackCts.Token);
                 }
 
-                if (!CanAttack()) return;
+                if (!_canAttack()) return;
 
                 SingleAttack();
             }
