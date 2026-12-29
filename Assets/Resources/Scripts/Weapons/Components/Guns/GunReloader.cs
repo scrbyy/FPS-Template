@@ -6,11 +6,11 @@ using scrbyy.FpsTemplate.Weapons.Data.Interfaces;
 
 namespace scrbyy.FpsTemplate.Weapons.Guns
 {
-    public class GunReloader
+    public class GunReloader : IReloadable
     {
         public event Action ReloadStarted;
         public event Action ReloadEnded;
-        public event Action ReloadStopped;
+        public event Action ReloadCancelled;
 
         public bool IsReloading => _isReloading;
 
@@ -45,7 +45,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             {
                 _isReloading = false;
                 _reloadCts?.Cancel();
-                ReloadStopped?.Invoke();
+                ReloadCancelled?.Invoke();
             }
         }
 
@@ -91,7 +91,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             catch (OperationCanceledException) { }
             finally
             {
-                ReloadStopped?.Invoke();
+                ReloadCancelled?.Invoke();
                 _isReloading = false;
             }
         }

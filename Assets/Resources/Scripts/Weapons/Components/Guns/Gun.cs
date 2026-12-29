@@ -5,11 +5,11 @@ using scrbyy.FpsTemplate.Weapons.AttackMethods;
 
 namespace scrbyy.FpsTemplate.Weapons.Guns
 {
-    public class Gun : Weapon, IAmmoHolder
+    public class Gun : Weapon, IAmmoHolder, IReloadable
     {
         public event Action ReloadStarted;
         public event Action ReloadEnded;
-        public event Action ReloadStopped;
+        public event Action ReloadCancelled;
 
         public event Action NoAmmoLeft;
         public event Action AmmoChanged;
@@ -17,7 +17,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         public int CurrentAmmo => _reloader.CurrentAmmo;
         public int ReserveAmmo => _reloader.ReserveAmmo;
         
-        public float ReloadTime => _reloader.ReloadDuration;
+        public float ReloadDuration => _reloader.ReloadDuration;
 
         private GunReloader _reloader;
 
@@ -104,7 +104,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
         private void NotifyReloadStop()
         {
-            ReloadStopped?.Invoke();
+            ReloadCancelled?.Invoke();
         }
 
         protected override bool CanAttack()
@@ -138,7 +138,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
                 _reloader.ReloadStarted += NotifyReloadStart;
                 _reloader.ReloadEnded += NotifyReloadEnd;
-                _reloader.ReloadStopped += NotifyReloadStop;
+                _reloader.ReloadCancelled += NotifyReloadStop;
             }
         }
 
@@ -150,7 +150,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
 
                 _reloader.ReloadStarted -= NotifyReloadStart;
                 _reloader.ReloadEnded -= NotifyReloadEnd;
-                _reloader.ReloadStopped -= NotifyReloadStop;
+                _reloader.ReloadCancelled -= NotifyReloadStop;
             }
         }
     }

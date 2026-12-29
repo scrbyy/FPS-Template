@@ -1,8 +1,8 @@
 ﻿using System;
-using UnityEngine;
-using UnityEngine.UI;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.UI;
 
 using scrbyy.FpsTemplate.Weapons;
 using scrbyy.FpsTemplate.Weapons.Guns;
@@ -13,7 +13,7 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
     public class ReloadProgressBar : MonoBehaviour
     {
         [Header("Fill Settings")]
-        [SerializeField] private FillDirection _fillDirection = FillDirection.FillUp;
+        [SerializeField] private FillDirection _fillDirection;
         [SerializeField] private float _fallbackReloadTime;
         [SerializeField] private bool _ignoreTimeScale;
 
@@ -28,8 +28,7 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
         [SerializeField] private Image _fillImage;
         [SerializeField] private CanvasGroup _canvasGroup;
 
-        private Gun _currentGun;
-        private IAmmoHolder _currentAmmoHolder;
+        private IReloadable _currentReloadable;
 
         private CancellationTokenSource _fadeCts;
         private CancellationTokenSource _reloadCts;
@@ -87,54 +86,51 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
         {
             DetachCurrentWeapon();
 
-            if (weapon is IAmmoHolder ammoHolder && weapon is Gun gun)
+            if (weapon is IReloadable reloadable)
             {
-                _currentAmmoHolder = ammoHolder;
-                _currentGun = gun;
-                SubscribeToGunEvents(_currentGun);
+                _currentReloadable = reloadable;
+                SubscribeToReloadableEvents(_currentReloadable);
             }
         }
 
         private void HandleWeaponUnselected(Weapon weapon)
         {
-            if (_currentGun != null && weapon == _currentGun)
+            if (_currentReloadable != null && ReferenceEquals(weapon, _currentReloadable))
             {
                 DetachCurrentWeapon();
                 CancelReload();
             }
         }
 
-        private void SubscribeToGunEvents(Gun gun)
+        private void SubscribeToReloadableEvents(IReloadable reloadable)
         {
-            gun.ReloadStarted += BeginReload;
-            gun.ReloadEnded += CompleteReload;
-            gun.ReloadStopped += CancelReload;
+            reloadable.ReloadStarted += BeginReload;
+            reloadable.ReloadEnded += CompleteReload;
+            reloadable.ReloadCancelled += CancelReload;
         }
 
-        private void UnsubscribeFromGunEvents(Gun gun)
+        private void UnsubscribeFromReloadableEvents(IReloadable reloadable)
         {
-            gun.ReloadStarted -= BeginReload;
-            gun.ReloadEnded -= CompleteReload;
-            gun.ReloadStopped -= CancelReload;
+            reloadable.ReloadStarted -= BeginReload;
+            reloadable.ReloadEnded -= CompleteReload;
+            reloadable.ReloadCancelled -= CancelReload;
         }
 
         private void DetachCurrentWeapon()
         {
-            if (_currentGun != null)
+            if (_currentReloadable != null)
             {
-                UnsubscribeFromGunEvents(_currentGun);
-                _currentGun = null;
+                UnsubscribeFromReloadableEvents(_currentReloadable);
+                _currentReloadable = null;
             }
-
-            _currentAmmoHolder = null;
         }
 
         public void BeginReload()
         {
-            if (_currentAmmoHolder == null || _currentGun == null) return;
+            if (_currentReloadable == null) return;
 
-            float duration = _currentGun.ReloadTime > 0f
-                ? _currentGun.ReloadTime
+            float duration = _currentReloadable.ReloadDuration > 0f
+                ? _currentReloadable.ReloadDuration
                 : _fallbackReloadTime;
 
             BeginReload(duration);
@@ -180,11 +176,11 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
             _isReloading = true;
             SetFillByProgress(0f);
 
-            await FadeWithTokenAsync(1f, _showDuration, cancellationToken);
-
-            float elapsed = 0f;
             try
             {
+                await FadeWithTokenAsync(1f, _showDuration, cancellationToken);
+
+                float elapsed = 0f;
                 while (elapsed < duration)
                 {
                     elapsed += _ignoreTimeScale ? Time.unscaledDeltaTime : Time.deltaTime;
