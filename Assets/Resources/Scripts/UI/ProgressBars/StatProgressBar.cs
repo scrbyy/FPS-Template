@@ -1,50 +1,35 @@
-using UnityEngine;
-using UnityEngine.UI;
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-
+using UnityEngine;
 using scrbyy.FpsTemplate.Characters.Stats;
 
 namespace scrbyy.FpsTemplate.UI.ProgressBars
 {
-    [RequireComponent(typeof(CanvasGroup))]
-    public class StatProgressBar : MonoBehaviour
+    public class StatProgressBar : UIProgressBar
     {
-        [Header("Fill Settings")]
-        [SerializeField] private float _smoothSpeed;
-
-        [Header("Visibility")]
-        [SerializeField, Range(0, 1)] private float _defaultAlpha;
+        [Header("Auto Hide")]
         [SerializeField] private bool _autoHide;
         [SerializeField] private float _hideCooldown;
         [SerializeField] private float _hideDuration;
 
-        [Header("References")]
+        [Header("Stat Reference")]
         [SerializeField] private CharacterStat _characterStat;
-        [SerializeField] protected Image _fillImage;
 
-        [SerializeField] private CanvasGroup _canvasGroup;
-        private float _targetFill;
-        private float _previousTargetFill;
-
+        private float _targetProgress;
+        private float _previousTargetProgress;
         private CancellationTokenSource _hideCts;
-        private CancellationTokenSource _fillCts;
 
-        private bool _isFilling;
-
-        private void Awake()
+        protected override void Awake()
         {
-            _canvasGroup = GetComponent<CanvasGroup>();
-            if (_fillImage == null) _fillImage = GetComponent<Image>();
+            base.Awake();
 
             if (_characterStat != null)
             {
-                _targetFill = Mathf.Clamp01(_characterStat.CurrentValue / _characterStat.MaxValue);
-                _fillImage.fillAmount = _targetFill;
-                _previousTargetFill = _targetFill;
+                _targetProgress = GetNormalizedStatValue(_characterStat.CurrentValue);
+                _previousTargetProgress = _targetProgress;
+                SetProgressImmediate(_targetProgress);
             }
-
-            _canvasGroup.alpha = _defaultAlpha;
         }
 
         private void OnEnable()
@@ -55,137 +40,78 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
             }
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
             if (_characterStat != null)
             {
                 _characterStat.OnValueChanged -= SetValue;
             }
 
-            CancelAndDisposeTokens();
+            CancelAndDispose(ref _hideCts);
+            base.OnDisable();
+        }
+
+        protected override void OnDestroy()
+        {
+            CancelAndDispose(ref _hideCts);
+            base.OnDestroy();
         }
 
         private void SetValue(float currentValue)
         {
             if (_characterStat == null) return;
 
-            _targetFill = Mathf.Clamp01(currentValue / _characterStat.MaxValue);
+            _targetProgress = GetNormalizedStatValue(currentValue);
 
             if (_autoHide)
             {
-                ShowBar();
+                ShowImmediate();
 
-                if (!Mathf.Approximately(_targetFill, _previousTargetFill))
+                if (!Mathf.Approximately(_targetProgress, _previousTargetProgress))
                 {
-                    RestartHideTimerAsync(this.GetCancellationTokenOnDestroy()).Forget();
-                    _previousTargetFill = _targetFill;
+                    RestartHideTimer();
+                    _previousTargetProgress = _targetProgress;
                 }
             }
 
-            if (!_isFilling)
-            {
-                SmoothFillAsync(this.GetCancellationTokenOnDestroy()).Forget();
-            }
+            StartSmoothProgress(() => _targetProgress, this.GetCancellationTokenOnDestroy());
         }
 
-        private async UniTaskVoid SmoothFillAsync(CancellationToken cancellationToken)
+        private float GetNormalizedStatValue(float currentValue)
         {
-            if (_isFilling) return;
-            _isFilling = true;
+            if (_characterStat == null || Mathf.Approximately(_characterStat.MaxValue, 0f))
+            {
+                return 0f;
+            }
 
-            SetupFillCts(cancellationToken);
+            return Mathf.Clamp01(currentValue / _characterStat.MaxValue);
+        }
 
+        private void RestartHideTimer()
+        {
+            ResetTokenSource(ref _hideCts, this.GetCancellationTokenOnDestroy());
+            HideAfterCooldownAsync(_hideCts.Token).Forget();
+        }
+
+        private async UniTaskVoid HideAfterCooldownAsync(CancellationToken cancellationToken)
+        {
             try
             {
-                while (!Mathf.Approximately(_fillImage.fillAmount, _targetFill))
+                if (_hideCooldown > 0f)
                 {
-                    _fillImage.fillAmount = Mathf.Lerp(
-                        _fillImage.fillAmount,
-                        _targetFill,
-                        1f - Mathf.Exp(-_smoothSpeed * Time.deltaTime)
+                    await UniTask.Delay(
+                        TimeSpan.FromSeconds(_hideCooldown),
+                        ignoreTimeScale: IgnoreTimeScale,
+                        cancellationToken: cancellationToken
                     );
-
-                    await UniTask.Yield(PlayerLoopTiming.Update, _fillCts.Token);
                 }
 
-                _fillImage.fillAmount = _targetFill;
+                float duration = _hideDuration > 0f ? _hideDuration : DefaultHideDuration;
+                await FadeWithTokenAsync(DefaultAlpha, duration, cancellationToken);
             }
-            catch (System.OperationCanceledException)
+            catch (OperationCanceledException)
             {
             }
-            finally
-            {
-                _isFilling = false;
-            }
-        }
-
-        private void ShowBar()
-        {
-            _hideCts?.Cancel();
-            _hideCts?.Dispose();
-            _hideCts = null;
-
-            _canvasGroup.alpha = 1f;
-        }
-
-        private async UniTaskVoid RestartHideTimerAsync(CancellationToken cancellationToken)
-        {
-            _hideCts?.Cancel();
-            _hideCts?.Dispose();
-
-            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            _hideCts = linkedCts;
-
-            try
-            {
-                await UniTask.Delay(System.TimeSpan.FromSeconds(_hideCooldown), ignoreTimeScale: false, cancellationToken: _hideCts.Token);
-
-                float startAlpha = _canvasGroup.alpha;
-                float elapsed = 0f;
-
-                while (elapsed < _hideDuration)
-                {
-                    elapsed += Time.deltaTime;
-                    _canvasGroup.alpha = Mathf.Lerp(startAlpha, _defaultAlpha, elapsed / _hideDuration);
-                    await UniTask.Yield(PlayerLoopTiming.Update, _hideCts.Token);
-                }
-
-                _canvasGroup.alpha = _defaultAlpha;
-            }
-            catch (System.OperationCanceledException)
-            {
-            }
-        }
-
-        private void SetupFillCts(CancellationToken baseToken)
-        {
-            _fillCts?.Cancel();
-            _fillCts?.Dispose();
-            _fillCts = CancellationTokenSource.CreateLinkedTokenSource(baseToken);
-        }
-
-        private void CancelAndDisposeTokens()
-        {
-            if (_fillCts != null)
-            {
-                _fillCts.Cancel();
-                _fillCts.Dispose();
-                _fillCts = null;
-            }
-
-            if (_hideCts != null)
-            {
-                _hideCts.Cancel();
-                _hideCts.Dispose();
-                _hideCts = null;
-            }
-
-            _isFilling = false;
-        }
-
-        private void OnDestroy()
-        {
-            CancelAndDisposeTokens();
         }
     }
 }

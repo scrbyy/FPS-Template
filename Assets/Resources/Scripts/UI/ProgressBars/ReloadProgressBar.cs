@@ -2,51 +2,34 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.UI;
-
 using scrbyy.FpsTemplate.Weapons;
 using scrbyy.FpsTemplate.Weapons.Guns;
 
 namespace scrbyy.FpsTemplate.UI.ProgressBars
 {
-    [RequireComponent(typeof(CanvasGroup))]
-    public class ReloadProgressBar : MonoBehaviour
+    public class ReloadProgressBar : UIProgressBar
     {
-        [Header("Fill Settings")]
-        [SerializeField] private FillDirection _fillDirection;
+        [Header("Reload Settings")]
         [SerializeField] private float _fallbackReloadTime;
-        [SerializeField] private bool _ignoreTimeScale;
-
-        [Header("Visibility")]
-        [SerializeField, Range(0f, 1f)] private float _defaultAlpha;
         [SerializeField] private float _showDuration;
         [SerializeField] private float _hideDelayAfterComplete;
         [SerializeField] private float _hideDuration;
 
-        [Header("References")]
+        [Header("Weapon Reference")]
         [SerializeField] private WeaponInventory _weaponInventory;
-        [SerializeField] private Image _fillImage;
-        [SerializeField] private CanvasGroup _canvasGroup;
 
         private IReloadable _currentReloadable;
-
-        private CancellationTokenSource _fadeCts;
         private CancellationTokenSource _reloadCts;
 
+        private float _targetProgress;
         private bool _isReloading;
 
         public bool IsReloading => _isReloading;
 
-        private void Awake()
+        protected override void Awake()
         {
-            if (_canvasGroup == null) _canvasGroup = GetComponent<CanvasGroup>();
-            if (_fillImage == null) _fillImage = GetComponent<Image>();
-
-            SetFillByProgress(0f);
-            if (_canvasGroup != null)
-            {
-                _canvasGroup.alpha = _defaultAlpha;
-            }
+            base.Awake();
+            SetProgressImmediate(0f);
         }
 
         private void OnEnable()
@@ -60,7 +43,7 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
             }
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
             if (_weaponInventory != null)
             {
@@ -69,17 +52,16 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
             }
 
             DetachCurrentWeapon();
-            CancelAndDisposeTokens();
+            CancelAndDispose(ref _reloadCts);
+            _isReloading = false;
 
-            if (_canvasGroup != null)
-            {
-                _canvasGroup.alpha = _defaultAlpha;
-            }
+            base.OnDisable();
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
-            CancelAndDisposeTokens();
+            CancelAndDispose(ref _reloadCts);
+            base.OnDestroy();
         }
 
         private void HandleWeaponSelected(Weapon weapon)
@@ -138,43 +120,35 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
 
         public void BeginReload(float duration)
         {
-            CancelReloadTokens();
-
-            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
-            _reloadCts = linkedCts;
-
+            ResetTokenSource(ref _reloadCts, this.GetCancellationTokenOnDestroy());
             ReloadRoutineAsync(Mathf.Max(0.01f, duration), _reloadCts.Token).Forget();
         }
 
         public void CancelReload()
         {
-            CancelReloadTokens();
+            CancelAndDispose(ref _reloadCts);
+            CancelFillTokens();
             _isReloading = false;
 
-            if (_canvasGroup == null) return;
-
-            if (!isActiveAndEnabled || _hideDuration <= 0f)
-            {
-                CancelFadeTokens();
-                _canvasGroup.alpha = _defaultAlpha;
-                return;
-            }
-
-            FadeToAsync(_defaultAlpha, _hideDuration).Forget();
+            float duration = _hideDuration > 0f ? _hideDuration : DefaultHideDuration;
+            StartFadeTo(DefaultAlpha, duration, this.GetCancellationTokenOnDestroy());
         }
 
         public void CompleteReload()
         {
-            CancelReloadTokens();
+            ResetTokenSource(ref _reloadCts, this.GetCancellationTokenOnDestroy());
             _isReloading = false;
-            SetFillByProgress(1f);
-            HideAfterDelayAsync().Forget();
+            _targetProgress = 1f;
+
+            StartSmoothProgress(() => _targetProgress, _reloadCts.Token);
+            HideAfterDelayAsync(_reloadCts.Token).Forget();
         }
 
         private async UniTaskVoid ReloadRoutineAsync(float duration, CancellationToken cancellationToken)
         {
             _isReloading = true;
-            SetFillByProgress(0f);
+            _targetProgress = 0f;
+            SetProgressImmediate(0f);
 
             try
             {
@@ -183,14 +157,18 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
                 float elapsed = 0f;
                 while (elapsed < duration)
                 {
-                    elapsed += _ignoreTimeScale ? Time.unscaledDeltaTime : Time.deltaTime;
-                    float progress = Mathf.Clamp01(elapsed / duration);
-                    SetFillByProgress(progress);
+                    elapsed += GetDeltaTime();
+                    _targetProgress = Mathf.Clamp01(elapsed / duration);
+
+                    CancelFillTokens();
+                    StartSmoothProgress(() => _targetProgress, cancellationToken);
 
                     await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                 }
 
-                SetFillByProgress(1f);
+                _targetProgress = 1f;
+                CancelFillTokens();
+                StartSmoothProgress(() => _targetProgress, cancellationToken);
                 _isReloading = false;
 
                 await HideAfterDelayInternalAsync(cancellationToken);
@@ -200,16 +178,11 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
             }
         }
 
-        private async UniTaskVoid HideAfterDelayAsync()
+        private async UniTaskVoid HideAfterDelayAsync(CancellationToken cancellationToken)
         {
-            CancelReloadTokens();
-
-            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
-            _reloadCts = linkedCts;
-
             try
             {
-                await HideAfterDelayInternalAsync(_reloadCts.Token);
+                await HideAfterDelayInternalAsync(cancellationToken);
             }
             catch (OperationCanceledException)
             {
@@ -222,88 +195,13 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
             {
                 await UniTask.Delay(
                     TimeSpan.FromSeconds(_hideDelayAfterComplete),
-                    ignoreTimeScale: _ignoreTimeScale,
+                    ignoreTimeScale: IgnoreTimeScale,
                     cancellationToken: cancellationToken
                 );
             }
 
-            await FadeWithTokenAsync(_defaultAlpha, _hideDuration, cancellationToken);
-        }
-
-        private async UniTaskVoid FadeToAsync(float targetAlpha, float duration)
-        {
-            CancelFadeTokens();
-
-            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
-            _fadeCts = linkedCts;
-
-            try
-            {
-                await FadeWithTokenAsync(targetAlpha, duration, _fadeCts.Token);
-            }
-            catch (OperationCanceledException)
-            {
-            }
-        }
-
-        private async UniTask FadeWithTokenAsync(float targetAlpha, float duration, CancellationToken cancellationToken)
-        {
-            if (_canvasGroup == null) return;
-
-            float startAlpha = _canvasGroup.alpha;
-            if (duration <= 0f || Mathf.Approximately(startAlpha, targetAlpha))
-            {
-                _canvasGroup.alpha = targetAlpha;
-                return;
-            }
-
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += _ignoreTimeScale ? Time.unscaledDeltaTime : Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / duration);
-                _canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, t);
-                await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
-            }
-
-            _canvasGroup.alpha = targetAlpha;
-        }
-
-        private void SetFillByProgress(float progress)
-        {
-            if (_fillImage == null) return;
-
-            float clamped = Mathf.Clamp01(progress);
-            _fillImage.fillAmount = _fillDirection == FillDirection.FillUp
-                ? clamped
-                : 1f - clamped;
-        }
-
-        private void CancelReloadTokens()
-        {
-            if (_reloadCts != null)
-            {
-                _reloadCts.Cancel();
-                _reloadCts.Dispose();
-                _reloadCts = null;
-            }
-        }
-
-        private void CancelFadeTokens()
-        {
-            if (_fadeCts != null)
-            {
-                _fadeCts.Cancel();
-                _fadeCts.Dispose();
-                _fadeCts = null;
-            }
-        }
-
-        private void CancelAndDisposeTokens()
-        {
-            CancelReloadTokens();
-            CancelFadeTokens();
-            _isReloading = false;
+            float duration = _hideDuration > 0f ? _hideDuration : DefaultHideDuration;
+            await FadeWithTokenAsync(DefaultAlpha, duration, cancellationToken);
         }
     }
 }
