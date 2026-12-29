@@ -4,7 +4,6 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 
 using scrbyy.FpsTemplate.Weapons.Hit;
-using scrbyy.FpsTemplate.Weapons.Data;
 using scrbyy.FpsTemplate.Characters.Player.Movement;
 
 namespace scrbyy.FpsTemplate.Weapons
@@ -15,8 +14,6 @@ namespace scrbyy.FpsTemplate.Weapons
         public event Action OnAttack;
         public event Action OnAttackStopped;
         public event Action<HitData> OnContact;
-
-        public FireMode FireMode => _data.FireMode;
 
         [SerializeField] protected WeaponData _data;
         [SerializeField] protected Transform _origin;

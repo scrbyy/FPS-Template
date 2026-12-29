@@ -9,5 +9,6 @@ namespace scrbyy.FpsTemplate.Weapons.Data.Interfaces
         float AfterAttackDelay { get; }
 
         AttackType AttackMethod { get; }
+        FireMode FireMode { get; }
     }
 }

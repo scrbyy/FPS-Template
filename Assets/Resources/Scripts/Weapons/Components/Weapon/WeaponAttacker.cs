@@ -1,11 +1,11 @@
-﻿using System;
-using UnityEngine;
-using System.Threading;
-using Cysharp.Threading.Tasks;
-
-using scrbyy.FpsTemplate.Weapons.Hit;
+﻿using Cysharp.Threading.Tasks;
 using scrbyy.FpsTemplate.Weapons.AttackMethods;
+using scrbyy.FpsTemplate.Weapons.Data;
 using scrbyy.FpsTemplate.Weapons.Data.Interfaces;
+using scrbyy.FpsTemplate.Weapons.Hit;
+using System;
+using System.Threading;
+using UnityEngine;
 
 namespace scrbyy.FpsTemplate.Weapons
 {
@@ -37,7 +37,13 @@ namespace scrbyy.FpsTemplate.Weapons
 
         public virtual async UniTask StartAttack()
         {
-            if (_isAutoAttacking) return;
+            if (_isAutoAttacking || !CanAttack()) return;
+
+            if (!CanAutoAttack())
+            {
+                await ExecuteSingleAttackWithCooldown();
+                return;
+            }
 
             ResetCts();
             _isAutoAttacking = true;
@@ -92,6 +98,11 @@ namespace scrbyy.FpsTemplate.Weapons
 
         protected virtual bool CanAttack() => true;
 
+        protected virtual bool CanAutoAttack()
+        {
+            return _attackData.FireMode == FireMode.Automatic;
+        }
+
         protected virtual float CalculateDamage(HitData hitData) => _attackData.Damage;
 
         protected virtual void SingleAttack()
@@ -106,6 +117,27 @@ namespace scrbyy.FpsTemplate.Weapons
                 OnHit?.Invoke(hitData);
                 _hitHandler.HandleHit(hitData, CalculateDamage(hitData));
             }
+        }
+
+        private async UniTask ExecuteSingleAttackWithCooldown()
+        {
+            ResetCts();
+            try
+            {
+                float interval = Mathf.Max(0f, _attackData.AfterAttackDelay);
+                float nextAttackTime = Mathf.Max(Time.time, _lastAttackTime + interval);
+                float delay = nextAttackTime - Time.time;
+
+                if (delay > 0f)
+                {
+                    await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: _attackCts.Token);
+                }
+
+                if (!CanAttack()) return;
+
+                SingleAttack();
+            }
+            catch (OperationCanceledException) { }
         }
 
         protected void ResetCts()

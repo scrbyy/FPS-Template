@@ -1,5 +1,4 @@
 ﻿using scrbyy.FpsTemplate.InputSystem.Interfaces;
-using scrbyy.FpsTemplate.Weapons.Data;
 
 namespace scrbyy.FpsTemplate.Weapons.Initialization
 {
@@ -10,16 +9,13 @@ namespace scrbyy.FpsTemplate.Weapons.Initialization
 
         public void Subscribe(Weapon weapon)
         {
-            if (weapon.FireMode == FireMode.Automatic) _inputProvider.OnAttackStarted += weapon.Attack;
-            else _inputProvider.OnAttackReleased += weapon.Attack;
+            _inputProvider.OnAttackStarted += weapon.Attack;
             _inputProvider.OnAttackReleased += weapon.StopAttack;
-
         }
 
         public void Unsubscribe(Weapon weapon)
         {
-            if (weapon.FireMode == FireMode.Automatic) _inputProvider.OnAttackStarted -= weapon.Attack;
-            else _inputProvider.OnAttackReleased -= weapon.Attack;
+            _inputProvider.OnAttackStarted -= weapon.Attack;
             _inputProvider.OnAttackReleased -= weapon.StopAttack;
         }
     }

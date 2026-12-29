@@ -5,7 +5,5 @@
         float ReloadDuration { get; }
 
         float AfterAttackDelay { get; }
-
-        FireMode FireMode { get; }
     }
 }
