@@ -58,14 +58,11 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             _currentAmmo--;
         }
 
+        public bool IsReloading() => _isReloading;
+
         public bool HasAmmo()
         {
             return _currentAmmo > 0;
-        }
-
-        public bool CanShoot()
-        {
-            return _isReloading == false;
         }
 
         private async UniTaskVoid ReloadTask()

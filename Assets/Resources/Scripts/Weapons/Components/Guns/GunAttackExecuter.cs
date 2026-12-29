@@ -1,8 +1,8 @@
-﻿using UnityEngine;
-
-using scrbyy.FpsTemplate.Weapons.Hit;
-using scrbyy.FpsTemplate.Weapons.AttackMethods;
+﻿using scrbyy.FpsTemplate.Weapons.AttackMethods;
 using scrbyy.FpsTemplate.Weapons.Data.Interfaces;
+using scrbyy.FpsTemplate.Weapons.Hit;
+using System;
+using UnityEngine;
 
 namespace scrbyy.FpsTemplate.Weapons.Guns
 {
@@ -14,7 +14,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             IDistanceAttackData distanceAttackData,
             AttackMethodFactory attackMethodFactory,
             AttackMethodData attackMethodData,
-            Transform origin,
+            Transform origin,   
             IAttackData attackData) : base(attackMethodFactory, attackMethodData, origin, attackData)
         {
             _distanceAttackData = distanceAttackData;

@@ -1,4 +1,5 @@
-﻿using scrbyy.FpsTemplate.Weapons.AttackMethods;
+﻿using Cysharp.Threading.Tasks;
+using scrbyy.FpsTemplate.Weapons.AttackMethods;
 using System;
 using Zenject;
 
@@ -26,7 +27,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             if (_attackController == null && _reloader == null)
             {
                 _reloader = new GunReloader(gunData);
-                _attackController = new WeaponAttackController(gunData);
+                _attackController = new GunAttackController(gunData, _reloader.IsReloading);
                 _attackExecuter = new GunAttackExecuter(gunData, _attackMethodFactory, gunData.GetAttackConfig(), _origin, gunData);
             }
 
@@ -54,6 +55,11 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
                 _attackController.Deinitialize();
                 UnsubscribeAttackerEvents();
             }
+        }
+
+        public override void Attack()
+        {
+            _attackController.StartAttack().Forget();
         }
 
         public void Reload()
