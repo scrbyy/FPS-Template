@@ -119,6 +119,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement
         public void DisableMovement()
         {
             _canMove = false;
+            _velocity = Vector3.zero;
         }
 
         public void EnableMovement()
