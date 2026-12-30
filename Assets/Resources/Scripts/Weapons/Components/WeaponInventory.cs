@@ -11,19 +11,18 @@ namespace scrbyy.FpsTemplate.Weapons
     public class WeaponInventory : MonoBehaviour
     {
         public event Action<Weapon> WeaponUnselected;
-
         public event Action<Weapon> WeaponSelected;
 
         public Weapon SelectedWeapon => _selectedWeapon;
 
         [SerializeField] private List<Weapon> _weaponList = new List<Weapon>();
 
-        private Weapon _selectedWeapon;
-        [SerializeField] private int _selectedWeaponID = 0;
+        [SerializeField] private int _selectedWeaponId = 0;
 
         [Inject] private ILoadoutInputProvider _inputProvider;
         [Inject] private WeaponInitializersRegistry _initializersRegistry;
 
+        private Weapon _selectedWeapon;
 
         private void Start()
         {
@@ -34,7 +33,7 @@ namespace scrbyy.FpsTemplate.Weapons
 
             if (_weaponList.Count > 0)
             {
-                SelectWeaponInternal(_selectedWeaponID);
+                SelectWeaponInternal(_selectedWeaponId);
             }
         }
 
@@ -55,8 +54,8 @@ namespace scrbyy.FpsTemplate.Weapons
 
         private void SelectWeaponInternal(int id)
         {
-            _selectedWeaponID = id;
-            _selectedWeapon = _weaponList[_selectedWeaponID];
+            _selectedWeaponId = id;
+            _selectedWeapon = _weaponList[_selectedWeaponId];
 
             if (_initializersRegistry.TryGetInitializer(_selectedWeapon, out var newInitializer))
             {
@@ -69,13 +68,13 @@ namespace scrbyy.FpsTemplate.Weapons
 
         private void SetPreviousWeapon()
         {
-            int newWeaponID = (_selectedWeaponID - 1 < 0) ? _weaponList.Count - 1 : _selectedWeaponID - 1;
+            int newWeaponID = (_selectedWeaponId - 1 < 0) ? _weaponList.Count - 1 : _selectedWeaponId - 1;
             SwitchWeapon(newWeaponID);
         }
 
         private void SetNextWeapon()
         {
-            int newWeaponID = (_selectedWeaponID + 1) % _weaponList.Count;
+            int newWeaponID = (_selectedWeaponId + 1) % _weaponList.Count;
             SwitchWeapon(newWeaponID);
         }
 
