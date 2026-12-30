@@ -39,45 +39,45 @@ namespace scrbyy.FpsTemplate.Characters.Player.CameraSystem.Effects
         private const float HalfCycleMultiplier = 0.5f;
         private const float CurveNormalizationOffset = 0.5f;
         private const float CurveNormalizationScale = 2f;
+        private const float MinSmoothTime = 0.0001f;
 
         public override Vector3 GetLocalOffset() => _currentOffset;
 
         private void LateUpdate()
         {
-            if (!_characterEngine.IsImpulseActive && _characterEngine.IsMoving())
+            bool canBob = !_characterEngine.IsImpulseActive
+                          && _characterEngine.IsMoving()
+                          && _groundChecker.IsGrounded;
+
+            if (canBob)
             {
-                Vector2 moveInput = _inputProvider.MoveInput;
                 Vector3 velocity = _characterEngine.Velocity;
-                float horizontalSpeed = new Vector3(velocity.x, 0, velocity.z).magnitude;
+                float horizontalSpeed = new Vector3(velocity.x, 0f, velocity.z).magnitude;
 
-                bool canBob = _characterEngine.IsMoving() && _groundChecker.IsGrounded;
+                float stepFrequency = _baseStepFrequency + (Mathf.Sqrt(horizontalSpeed) * _speedStepFrequency);
+                _stepCycleProgress += Time.deltaTime * stepFrequency;
 
-                if (canBob)
-                {
-                    float stepFrequency = _baseStepFrequency + (Mathf.Sqrt(horizontalSpeed) * _speedStepFrequency);
-                    _stepCycleProgress += Time.deltaTime * stepFrequency;
-
-                    _targetOffset = CalculateTargetOffset(horizontalSpeed);
-                }
-                else
-                {
-                    _targetOffset = Vector3.zero;
-                    _stepCycleProgress = 0f;
-                }
-
-                _currentOffset = Vector3.SmoothDamp(
-                    _currentOffset,
-                    _targetOffset,
-                    ref _fadeVelocity,
-                    _fadeOutTime
-                );
+                _targetOffset = CalculateTargetOffset(horizontalSpeed);
             }
+            else
+            {
+                _targetOffset = Vector3.zero;
+                _stepCycleProgress = 0f;
+            }
+
+            float smoothTime = Mathf.Max(MinSmoothTime, _fadeOutTime);
+            _currentOffset = Vector3.SmoothDamp(
+                _currentOffset,
+                _targetOffset,
+                ref _fadeVelocity,
+                smoothTime
+            );
         }
 
         private Vector3 CalculateTargetOffset(float speed)
         {
             float waveX = Mathf.Sin(_stepCycleProgress * HalfCycleMultiplier);
-            float waveY = Mathf.Sin(_characterEngine.Velocity.magnitude > 0 ? _stepCycleProgress : 0);
+            float waveY = Mathf.Sin(speed > 0f ? _stepCycleProgress : 0f);
 
             float normalizedCurveX = _stepShapeCurve.Evaluate((waveX + 1f) * CurveNormalizationOffset) * CurveNormalizationScale - 1f;
             float normalizedCurveY = _stepShapeCurve.Evaluate((waveY + 1f) * CurveNormalizationOffset) * CurveNormalizationScale - 1f;
@@ -87,7 +87,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.CameraSystem.Effects
             return new Vector3(
                 normalizedCurveX * _horizontalBob * bobScale,
                 normalizedCurveY * _verticalBob * bobScale,
-                0
+                0f
             );
         }
     }
