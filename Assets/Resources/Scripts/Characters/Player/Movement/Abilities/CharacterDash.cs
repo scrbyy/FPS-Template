@@ -32,11 +32,8 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
             Vector3 dashDir;
             float impulse = _groundCheck.IsGrounded ? _groundImpulse : _airImpulse;
 
-            if (moveInput.sqrMagnitude > 0.01f)
-            {
-                dashDir = transform.TransformDirection(new Vector3(moveInput.x, 0, moveInput.y)).normalized;
-            } 
-            else return;
+            if (moveInput.sqrMagnitude <= 0.01f) return;
+            dashDir = transform.TransformDirection(new Vector3(moveInput.x, 0, moveInput.y)).normalized;
 
             _characterEngine.AddImpulse(dashDir * impulse);
 
