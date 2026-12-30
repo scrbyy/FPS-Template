@@ -11,8 +11,7 @@ namespace scrbyy.FpsTemplate.Weapons.Knifes
         [SerializeField] private CharacterStamina _characterStamina;
 
         [Inject] private AttackMethodFactory _attackMethodFactory;
-
-        private KnifeData _knifeData => _data as KnifeData;
+        private IStaminaReducer _staminaData;
 
         public override void Initialize()
         {
@@ -22,11 +21,13 @@ namespace scrbyy.FpsTemplate.Weapons.Knifes
 
             if (_attackController == null && _attackExecuter == null)
             {
-                _attackController = new WeaponAttackController(_knifeData, CanAttack);
-                _attackExecuter = new WeaponAttackExecuter(_attackMethodFactory, _knifeData.GetAttackConfig(), _origin, _knifeData);
+                _attackController = new WeaponAttackController(knifeData, CanAttack);
+                _attackExecuter = new WeaponAttackExecuter(_attackMethodFactory, knifeData.GetAttackConfig(), _origin, knifeData);
             }
 
             _attackController.Initialize();
+
+            _staminaData = knifeData;
 
             SubscribeAttackEvents();
         }
@@ -45,12 +46,12 @@ namespace scrbyy.FpsTemplate.Weapons.Knifes
         protected override void HandleAttack()
         {
             base.HandleAttack();
-            _characterStamina.Decrease(_knifeData.StaminaCost);
+            _characterStamina.Decrease(_staminaData.StaminaCost);
         }
 
         protected override bool CanAttack()
         {
-            return _characterStamina.IsEnoughStamina(_knifeData.StaminaCost);
+            return _characterStamina.IsEnoughStamina(_staminaData.StaminaCost);
         }
     }
 }
