@@ -10,7 +10,7 @@ namespace scrbyy.FpsTemplate.Weapons
 {
     public abstract class Weapon : MonoBehaviour
     {
-        public event Action Opening;
+        public event Action OpenStarted;
         public event Action Attacked;
         public event Action AttackStopped;
         public event Action<HitData> Contacted;
@@ -32,7 +32,7 @@ namespace scrbyy.FpsTemplate.Weapons
             _isOpened = false;
             _openCts = new CancellationTokenSource();
 
-            Opening?.Invoke();
+            OpenStarted?.Invoke();
 
             OpenDelay(_data.OpenDelay).Forget();
 
