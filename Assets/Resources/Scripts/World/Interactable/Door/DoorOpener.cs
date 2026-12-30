@@ -5,8 +5,12 @@ namespace scrbyy.FpsTemplate.World.Interactable.Door
 {
     public class DoorOpener : MonoBehaviour
     {
+        [Header("Open Settings")]
         [SerializeField] private float _openAngle;
         [SerializeField] private float _openTime;
+
+        [Space]
+        [SerializeField] private LayerMask _playerLayer;
 
         [Header("References")]
         [SerializeField] private Transform _doorTransform;
@@ -50,7 +54,7 @@ namespace scrbyy.FpsTemplate.World.Interactable.Door
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
+            if (other.gameObject.layer == _playerLayer)
             {
                 if (_openCoroutine != null)
                 {

@@ -51547,6 +51547,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenableDoor
   _openAngle: -90
   _openTime: 0.3
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 512
   _doorTransform: {fileID: 7712963201048273184}
 --- !u!33 &6427136896863470901
 MeshFilter:
