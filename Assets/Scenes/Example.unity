@@ -17497,6 +17497,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _currentValue: 100
   _maxValue: 100
+  _autoRecover: 1
+  _recoveryCooldown: 1
+  _recoverySpeed: 20
 --- !u!114 &755122332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41952,6 +41955,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _currentValue: 100
   _maxValue: 100
+  _autoRecover: 0
+  _recoveryCooldown: 0
+  _recoverySpeed: 0
 --- !u!1 &1852655814
 GameObject:
   m_ObjectHideFlags: 0

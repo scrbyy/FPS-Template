@@ -2,11 +2,11 @@
 
 namespace scrbyy.FpsTemplate.Characters.Stats
 {
-    public class CharacterHealth : CharacterStat, IDamageable
+    public class CharacterHealth : RecoverableStat, IDamageable
     {
-        public virtual void TakeDamage(float damage)
+        public void TakeDamage(float damage)
         {
-            DecreaseValue(damage);
+            Spend(damage);
         }
     }
 }

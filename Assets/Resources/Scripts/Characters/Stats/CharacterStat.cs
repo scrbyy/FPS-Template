@@ -11,46 +11,41 @@ namespace scrbyy.FpsTemplate.Characters.Stats
         public float MaxValue => _maxValue;
         public float CurrentValue => _currentValue;
 
-        [Header("Main")]
         [SerializeField] protected float _currentValue;
         [SerializeField] protected float _maxValue;
 
-        private bool _isEmpty = false;
+        protected bool _isExhausted;
+
+        public abstract void Add(float value);
+        public abstract void Spend(float value);
 
         protected virtual void IncreaseValue(float increasingValue)
         {
-            if (increasingValue > 0)
-            {
-                if (_currentValue + increasingValue > _maxValue)
-                {
-                    _currentValue = _maxValue;
-                }
-                else
-                {
-                    _currentValue += increasingValue;
-                }
-                ValueChanged?.Invoke(_currentValue);
-            }
+            if (increasingValue <= 0f) return;
+
+            ApplyValueDelta(increasingValue);
         }
 
         protected virtual void DecreaseValue(float decreasingValue)
         {
-            if (_isEmpty) return;
+            if (_isExhausted || decreasingValue <= 0f) return;
 
-            if (decreasingValue > 0)
+            float previous = _currentValue;
+            ApplyValueDelta(-decreasingValue);
+
+            if (previous > 0f && _currentValue <= 0f)
             {
-                if (_currentValue > decreasingValue)
-                {
-                    _currentValue -= decreasingValue;
-                    ValueChanged?.Invoke(_currentValue);
-                }
-                else
-                {
-                    _currentValue = 0;
-                    ValueChanged?.Invoke(_currentValue);
-                    HandleEmptyValue();
-                }
+                HandleEmptyValue();
             }
+        }
+
+        protected void SetCurrentValueClamped(float newValue)
+        {
+            float clamped = Mathf.Clamp(newValue, 0f, _maxValue);
+            if (Mathf.Approximately(clamped, _currentValue)) return;
+
+            _currentValue = clamped;
+            NotifyValueChanged(_currentValue);
         }
 
         protected void NotifyValueChanged(float value)
@@ -60,8 +55,23 @@ namespace scrbyy.FpsTemplate.Characters.Stats
 
         protected virtual void HandleEmptyValue()
         {
-            _isEmpty = true;
+            _isExhausted = true;
             ValueExhausted?.Invoke();
+        }
+
+        private void ApplyValueDelta(float delta)
+        {
+            float clamped = Mathf.Clamp(_currentValue + delta, 0f, _maxValue);
+            if (Mathf.Approximately(clamped, _currentValue)) return;
+
+            _currentValue = clamped;
+
+            if (_currentValue > 0f)
+            {
+                _isExhausted = false;
+            }
+
+            NotifyValueChanged(_currentValue);
         }
     }
 }
