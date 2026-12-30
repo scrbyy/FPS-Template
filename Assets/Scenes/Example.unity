@@ -16398,15 +16398,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _fillDirection: 0
-  _fallbackReloadTime: 1.5
-  _ignoreTimeScale: 0
+  _smoothSpeed: 12
+  _ignoreTimeScale: 1
   _defaultAlpha: 0
+  _defaultHideDuration: 0.25
+  _fillImage: {fileID: 703554753}
+  _canvasGroup: {fileID: 703554756}
+  _fallbackReloadTime: 1.5
   _showDuration: 0.12
   _hideDelayAfterComplete: 0.2
   _hideDuration: 0.25
   _weaponInventory: {fileID: 1557150730}
-  _fillImage: {fileID: 703554753}
-  _canvasGroup: {fileID: 703554756}
 --- !u!225 &703554756
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -19504,7 +19506,6 @@ GameObject:
   m_Component:
   - component: {fileID: 848882173}
   - component: {fileID: 848882174}
-  - component: {fileID: 848882176}
   - component: {fileID: 848882175}
   m_Layer: 8
   m_Name: Knife
@@ -19643,21 +19644,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &848882176
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 848882172}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26a02cac52fa6224394055e57a15c489, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _mixerGroup: {fileID: 926042645782760026, guid: 8790e9c58ba486a408a6af1f565dd036, type: 2}
-  _knife: {fileID: 848882174}
-  _knifeData: {fileID: 11400000, guid: 5f6b9ea6783e70a418cc8797c03a5680, type: 2}
 --- !u!43 &857036695
 Mesh:
   m_ObjectHideFlags: 0
@@ -23352,14 +23338,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d83d2c3b74d62fe499b3f8c9de498e29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _fillDirection: 0
   _smoothSpeed: 5
+  _ignoreTimeScale: 1
   _defaultAlpha: 0
+  _defaultHideDuration: 0.25
+  _fillImage: {fileID: 1002398857}
+  _canvasGroup: {fileID: 1002398860}
   _autoHide: 1
   _hideCooldown: 1
   _hideDuration: 0.25
   _characterStat: {fileID: 9949984}
-  _fillImage: {fileID: 1002398857}
-  _canvasGroup: {fileID: 1002398860}
 --- !u!43 &1007958733
 Mesh:
   m_ObjectHideFlags: 0
@@ -33524,14 +33513,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d83d2c3b74d62fe499b3f8c9de498e29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _fillDirection: 0
   _smoothSpeed: 5
+  _ignoreTimeScale: 1
   _defaultAlpha: 0
+  _defaultHideDuration: 0.25
+  _fillImage: {fileID: 1435164042}
+  _canvasGroup: {fileID: 1435164044}
   _autoHide: 1
   _hideCooldown: 1
   _hideDuration: 0.25
   _characterStat: {fileID: 755122331}
-  _fillImage: {fileID: 1435164042}
-  _canvasGroup: {fileID: 1435164044}
 --- !u!1 &1463682768
 GameObject:
   m_ObjectHideFlags: 0
@@ -38619,8 +38611,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294835709
-  m_fontColor: {r: 0.990566, g: 0.990566, b: 0.990566, a: 1}
+    rgba: 2533228029
+  m_fontColor: {r: 0.990566, g: 0.990566, b: 0.990566, a: 0.5882353}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

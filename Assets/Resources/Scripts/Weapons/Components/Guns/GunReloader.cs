@@ -91,7 +91,6 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             catch (OperationCanceledException) { }
             finally
             {
-                ReloadCancelled?.Invoke();
                 _isReloading = false;
             }
         }

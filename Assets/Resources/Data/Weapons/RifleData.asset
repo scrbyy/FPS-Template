@@ -58,4 +58,4 @@ MonoBehaviour:
   _startAmmo: 30
   _reserveAmmo: 120
   _magazineSize: 30
-  _reloadDuration: 1.7
+  _reloadDuration: 2
