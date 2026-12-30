@@ -19506,6 +19506,7 @@ GameObject:
   m_Component:
   - component: {fileID: 848882173}
   - component: {fileID: 848882174}
+  - component: {fileID: 848882176}
   - component: {fileID: 848882175}
   m_Layer: 8
   m_Name: Knife
@@ -19644,6 +19645,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &848882176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 848882172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71d544112c54c1348b16f9703c5a53a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _mixerGroup: {fileID: 926042645782760026, guid: 8790e9c58ba486a408a6af1f565dd036, type: 2}
+  _knife: {fileID: 848882174}
+  _knifeData: {fileID: 11400000, guid: 5f6b9ea6783e70a418cc8797c03a5680, type: 2}
 --- !u!43 &857036695
 Mesh:
   m_ObjectHideFlags: 0
