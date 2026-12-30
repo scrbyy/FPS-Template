@@ -3,7 +3,7 @@ using UnityEngine;
 
 using scrbyy.FpsTemplate.GameCycle;
 
-namespace Assets.Resources.Scripts.Installers
+namespace scrbyy.FpsTemplate.Installers
 {
     public class GameStateSwitcherInstaller : MonoInstaller
     {
