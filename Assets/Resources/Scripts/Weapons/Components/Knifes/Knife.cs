@@ -46,7 +46,7 @@ namespace scrbyy.FpsTemplate.Weapons.Knifes
         protected override void HandleAttack()
         {
             base.HandleAttack();
-            _characterStamina.Decrease(_staminaData.StaminaCost);
+            _characterStamina.Spend(_staminaData.StaminaCost);
         }
 
         protected override bool CanAttack()

@@ -79,7 +79,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
 
                 if (isCanceled) break;
 
-                _characterStamina.Decrease(_staminaCost);
+                _characterStamina.Spend(_staminaCost);
 
                 if (_characterStamina.IsEnoughStamina(_staminaCost) == false || _characterEngine.IsMoving() == false)
                 {

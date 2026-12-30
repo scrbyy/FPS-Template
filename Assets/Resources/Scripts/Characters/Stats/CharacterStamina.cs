@@ -7,13 +7,26 @@ namespace scrbyy.FpsTemplate.Characters.Stats
     public class CharacterStamina : CharacterStat
     {
         [Header("Recovery Settings")]
+        [SerializeField] private bool _autoRecover;
+
+        [Space]
         [SerializeField] private float _recoveryCooldown;
         [SerializeField] private float _recoverySpeed;
 
         private CancellationTokenSource _recoveryCts;
         private bool _isExhausted;
 
-        public override void Decrease(float reducingValue)
+        public void Spend(float amount)
+        {
+            DecreaseValue(amount);
+        }
+
+        public bool IsEnoughStamina(float amount)
+        {
+            return !_isExhausted && _currentValue >= amount;
+        }
+
+        protected override void DecreaseValue(float reducingValue)
         {
             if (_isExhausted) return;
 
@@ -25,19 +38,16 @@ namespace scrbyy.FpsTemplate.Characters.Stats
 
                 if (_currentValue <= 0) _isExhausted = true;
 
+                if(_autoRecover == false) return;
+
                 _recoveryCts?.Cancel();
                 _recoveryCts = new CancellationTokenSource();
 
-                RecoveryRoutineAsync(_recoveryCts.Token).Forget();
+                RecoveryAsync(_recoveryCts.Token).Forget();
             }
         }
 
-        public bool IsEnoughStamina(float amount)
-        {
-            return !_isExhausted && _currentValue >= amount;
-        }
-
-        private async UniTaskVoid RecoveryRoutineAsync(CancellationToken cancellationToken)
+        private async UniTaskVoid RecoveryAsync(CancellationToken cancellationToken)
         {
             try
             {

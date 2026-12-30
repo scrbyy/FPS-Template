@@ -75,7 +75,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
         private void ExecuteJump()
         {
             _characterEngine.Jump(_jumpForce);
-            _characterStamina.Decrease(_staminaCost);
+            _characterStamina.Spend(_staminaCost);
 
             _inputBuffer.Reset();
             _coyoteTimer.Reset();

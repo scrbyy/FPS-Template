@@ -6,7 +6,7 @@ namespace scrbyy.FpsTemplate.Characters.Stats
     {
         public virtual void TakeDamage(float damage)
         {
-            Decrease(damage);
+            DecreaseValue(damage);
         }
     }
 }

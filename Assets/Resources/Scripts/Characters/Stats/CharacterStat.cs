@@ -17,7 +17,7 @@ namespace scrbyy.FpsTemplate.Characters.Stats
 
         private bool _isEmpty = false;
 
-        public virtual void Increase(float increasingValue)
+        protected virtual void IncreaseValue(float increasingValue)
         {
             if (increasingValue > 0)
             {
@@ -33,7 +33,7 @@ namespace scrbyy.FpsTemplate.Characters.Stats
             }
         }
 
-        public virtual void Decrease(float decreasingValue)
+        protected virtual void DecreaseValue(float decreasingValue)
         {
             if (_isEmpty) return;
 

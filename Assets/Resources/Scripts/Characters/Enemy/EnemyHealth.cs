@@ -6,6 +6,7 @@ namespace scrbyy.FpsTemplate.Characters.Enemy
     {
         protected override void HandleEmptyValue()
         {
+            base.HandleEmptyValue();
             Destroy(gameObject);
         }
     }

@@ -169,6 +169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStamina
   _currentValue: 100
   _maxValue: 100
+  _autoRecover: 1
   _recoveryCooldown: 1
   _recoverySpeed: 100
 --- !u!136 &9949985
@@ -35397,7 +35398,7 @@ MonoBehaviour:
   - {fileID: 5444888314268869643}
   - {fileID: 30990239}
   - {fileID: 848882174}
-  _selectedWeaponID: 0
+  _selectedWeaponId: 0
 --- !u!114 &1557150731
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -40,7 +40,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
 
             _characterEngine.AddImpulse(dashDir * impulse);
 
-            _characterStamina.Decrease(_dashStaminaCost);
+            _characterStamina.Spend(_dashStaminaCost);
             _cooldownTimer = _cooldown;
         }
 
