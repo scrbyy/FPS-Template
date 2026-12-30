@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Threading;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 
 namespace scrbyy.FpsTemplate.UI.ProgressBars
 {
@@ -11,12 +11,12 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
     {
         [Header("Base Fill Settings")]
         [SerializeField] private FillDirection _fillDirection;
-        [SerializeField] private float _smoothSpeed = 12f;
+        [SerializeField] private float _smoothSpeed;
         [SerializeField] private bool _ignoreTimeScale;
 
         [Header("Base Visibility")]
         [SerializeField, Range(0f, 1f)] private float _defaultAlpha;
-        [SerializeField] private float _defaultHideDuration = 0.25f;
+        [SerializeField] private float _defaultHideDuration;
 
         [Header("Base References")]
         [SerializeField] private Image _fillImage;

@@ -1,11 +1,12 @@
+using System;
 using UnityEngine;
 
 namespace scrbyy.FpsTemplate.Characters.Stats
 {
     public abstract class CharacterStat : MonoBehaviour
     {
-        public event System.Action<float> OnValueChanged;
-        public event System.Action OnValueExhausted;
+        public event Action<float> ValueChanged;
+        public event Action ValueExhausted;
 
         public float MaxValue => _maxValue;
         public float CurrentValue => _currentValue;
@@ -28,7 +29,7 @@ namespace scrbyy.FpsTemplate.Characters.Stats
                 {
                     _currentValue += increasingValue;
                 }
-                OnValueChanged?.Invoke(_currentValue);
+                ValueChanged?.Invoke(_currentValue);
             }
         }
 
@@ -41,12 +42,12 @@ namespace scrbyy.FpsTemplate.Characters.Stats
                 if (_currentValue > decreasingValue)
                 {
                     _currentValue -= decreasingValue;
-                    OnValueChanged?.Invoke(_currentValue);
+                    ValueChanged?.Invoke(_currentValue);
                 }
                 else
                 {
                     _currentValue = 0;
-                    OnValueChanged?.Invoke(_currentValue);
+                    ValueChanged?.Invoke(_currentValue);
                     HandleEmptyValue();
                 }
             }
@@ -54,13 +55,13 @@ namespace scrbyy.FpsTemplate.Characters.Stats
 
         protected void NotifyValueChanged(float value)
         {
-            OnValueChanged?.Invoke(value);
+            ValueChanged?.Invoke(value);
         }
 
         protected virtual void HandleEmptyValue()
         {
             _isEmpty = true;
-            OnValueExhausted?.Invoke();
+            ValueExhausted?.Invoke();
         }
     }
 }

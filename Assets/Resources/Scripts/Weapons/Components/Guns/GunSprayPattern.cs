@@ -24,8 +24,8 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         {
             if (_weapon != null)
             {
-                _weapon.OnAttack += Fire;
-                _weapon.OnAttackStopped += StopFiring;
+                _weapon.Attacked += Fire;
+                _weapon.AttackStopped += StopFiring;
             }
         }
 
@@ -33,8 +33,8 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
         {
             if (_weapon != null)
             {
-                _weapon.OnAttack -= Fire;
-                _weapon.OnAttackStopped -= StopFiring;
+                _weapon.Attacked -= Fire;
+                _weapon.AttackStopped -= StopFiring;
             }
         }
 

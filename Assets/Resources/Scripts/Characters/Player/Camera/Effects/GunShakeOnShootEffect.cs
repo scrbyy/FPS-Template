@@ -34,12 +34,12 @@ namespace scrbyy.FpsTemplate.Characters.Player.CameraSystem.Effects
 
         private void OnEnable()
         {
-            _gun.OnAttack += Shake;
+            _gun.Attacked += Shake;
         }
 
         private void OnDisable()
         {
-            _gun.OnAttack -= Shake;
+            _gun.Attacked -= Shake;
         }
     }
 }

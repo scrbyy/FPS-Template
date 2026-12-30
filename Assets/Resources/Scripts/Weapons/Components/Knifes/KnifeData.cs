@@ -1,5 +1,6 @@
-﻿using scrbyy.FpsTemplate.Characters.Stats;
-using UnityEngine;
+﻿using UnityEngine;
+
+using scrbyy.FpsTemplate.Characters.Stats;
 
 namespace scrbyy.FpsTemplate.Weapons.Knifes
 {

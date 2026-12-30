@@ -5,7 +5,6 @@ using Cysharp.Threading.Tasks;
 
 using scrbyy.FpsTemplate.Characters.Damage;
 
-
 namespace scrbyy.FpsTemplate.World.Traps
 {
     [RequireComponent(typeof(Collider))]

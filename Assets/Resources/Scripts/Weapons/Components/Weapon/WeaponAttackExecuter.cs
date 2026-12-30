@@ -9,7 +9,7 @@ namespace scrbyy.FpsTemplate.Weapons
 {
     public class WeaponAttackExecuter
     {
-        public event Action<HitData> OnHit;
+        public event Action<HitData> Hitted;
 
         protected IAttackMethod _attackMethod;
         protected HitHandler _hitHandler;
@@ -31,7 +31,7 @@ namespace scrbyy.FpsTemplate.Weapons
 
             if (hitData.IsHit)
             {
-                OnHit?.Invoke(hitData);
+                Hitted?.Invoke(hitData);
                 _hitHandler.HandleHit(hitData, CalculateDamage(hitData));
             }
         }

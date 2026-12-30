@@ -10,10 +10,10 @@ namespace scrbyy.FpsTemplate.Weapons
 {
     public abstract class Weapon : MonoBehaviour
     {
-        public event Action OnOpening;
-        public event Action OnAttack;
-        public event Action OnAttackStopped;
-        public event Action<HitData> OnContact;
+        public event Action Opening;
+        public event Action Attacked;
+        public event Action AttackStopped;
+        public event Action<HitData> Contacted;
 
         [SerializeField] protected WeaponData _data;
         [SerializeField] protected Transform _origin;
@@ -32,7 +32,7 @@ namespace scrbyy.FpsTemplate.Weapons
             _isOpened = false;
             _openCts = new CancellationTokenSource();
 
-            OnOpening?.Invoke();
+            Opening?.Invoke();
 
             OpenDelay(_data.OpenDelay).Forget();
 
@@ -92,7 +92,7 @@ namespace scrbyy.FpsTemplate.Weapons
             if (_attackController != null)
             {
                 _attackController.ReadyToAttack += HandleAttack;
-                _attackExecuter.OnHit += HandleAttackerHit;
+                _attackExecuter.Hitted += HandleAttackerHit;
             }
         }
 
@@ -101,7 +101,7 @@ namespace scrbyy.FpsTemplate.Weapons
             if (_attackController != null)
             {
                 _attackController.ReadyToAttack -= HandleAttack;
-                _attackExecuter.OnHit -= HandleAttackerHit;
+                _attackExecuter.Hitted -= HandleAttackerHit;
             }
         }
 
@@ -110,10 +110,10 @@ namespace scrbyy.FpsTemplate.Weapons
             NotifyShotContact(hitData);
         }
 
-        protected void NotifyAttack() => OnAttack?.Invoke();
+        protected void NotifyAttack() => Attacked?.Invoke();
 
-        protected void NotifyAttackStopped() => OnAttackStopped?.Invoke();
+        protected void NotifyAttackStopped() => AttackStopped?.Invoke();
 
-        protected void NotifyShotContact(HitData hitData) => OnContact?.Invoke(hitData);
+        protected void NotifyShotContact(HitData hitData) => Contacted?.Invoke(hitData);
     }
 }

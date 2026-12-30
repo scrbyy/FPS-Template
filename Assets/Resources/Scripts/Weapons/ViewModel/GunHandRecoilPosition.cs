@@ -88,13 +88,13 @@ namespace scrbyy.FpsTemplate.Weapons.ViewModel
         private void OnEnable()
         {
             if (_gun != null)
-                _gun.OnAttack += FireRecoil;
+                _gun.Attacked += FireRecoil;
         }
 
         private void OnDisable()
         {
             if (_gun != null)
-                _gun.OnAttack -= FireRecoil;
+                _gun.Attacked -= FireRecoil;
         }
 
         public override Vector3 GetLocalOffset()

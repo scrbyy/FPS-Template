@@ -19,12 +19,12 @@ namespace scrbyy.FpsTemplate.UI.MenuOpeners
 
         protected override void Subscribe()
         {
-            _gameFSM.OnStateChanged += HandleStateChanged;
+            _gameFSM.StateChanged += HandleStateChanged;
         }
 
         protected override void Unsubscribe()
         {
-            _gameFSM.OnStateChanged -= HandleStateChanged;
+            _gameFSM.StateChanged -= HandleStateChanged;
         }
 
         private void HandleStateChanged(IGameState currentState)

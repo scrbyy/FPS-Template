@@ -29,12 +29,12 @@ namespace scrbyy.FpsTemplate.Interaction
 
         private void OnEnable()
         {
-            _inputProvider.OnInteractStarted += CheckInteraction;
+            _inputProvider.InteractStarted += CheckInteraction;
         }
 
         private void OnDisable()
         {
-            _inputProvider.OnInteractStarted -= CheckInteraction;
+            _inputProvider.InteractStarted -= CheckInteraction;
         }
     }
 }

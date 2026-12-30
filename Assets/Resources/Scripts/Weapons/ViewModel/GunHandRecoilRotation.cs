@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+
 using scrbyy.FpsTemplate.Weapons.Guns;
 using scrbyy.FpsTemplate.Characters.Player.CameraSystem.Effects;
 
@@ -89,13 +90,13 @@ namespace scrbyy.FpsTemplate.Weapons.ViewModel
         private void OnEnable()
         {
             if (_gun != null)
-                _gun.OnAttack += FireRecoil;
+                _gun.Attacked += FireRecoil;
         }
 
         private void OnDisable()
         {
             if (_gun != null)
-                _gun.OnAttack -= FireRecoil;
+                _gun.Attacked -= FireRecoil;
         }
 
         public override Quaternion GetLocalRotationOffset()

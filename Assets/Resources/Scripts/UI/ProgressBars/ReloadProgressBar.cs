@@ -2,6 +2,7 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+
 using scrbyy.FpsTemplate.Weapons;
 using scrbyy.FpsTemplate.Weapons.Guns;
 
@@ -36,8 +37,8 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
         {
             if (_weaponInventory != null)
             {
-                _weaponInventory.OnWeaponSelected += HandleWeaponSelected;
-                _weaponInventory.OnWeaponUnselected += HandleWeaponUnselected;
+                _weaponInventory.WeaponSelected += HandleWeaponSelected;
+                _weaponInventory.WeaponUnselected += HandleWeaponUnselected;
 
                 HandleWeaponSelected(_weaponInventory.SelectedWeapon);
             }
@@ -47,8 +48,8 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
         {
             if (_weaponInventory != null)
             {
-                _weaponInventory.OnWeaponSelected -= HandleWeaponSelected;
-                _weaponInventory.OnWeaponUnselected -= HandleWeaponUnselected;
+                _weaponInventory.WeaponSelected -= HandleWeaponSelected;
+                _weaponInventory.WeaponUnselected -= HandleWeaponUnselected;
             }
 
             DetachCurrentWeapon();

@@ -1,9 +1,9 @@
 ﻿using System;
+using Zenject;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 using scrbyy.FpsTemplate.InputSystem.Interfaces;
-using Zenject;
 
 namespace scrbyy.FpsTemplate.InputSystem
 {
@@ -14,22 +14,22 @@ namespace scrbyy.FpsTemplate.InputSystem
 
         public Vector2 LookInput => _inputActions?.Player.Look.ReadValue<Vector2>() ?? Vector2.zero;
 
-        public event Action OnAttackReleased;
-        public event Action OnAttackStarted;
-        public event Action OnReloadStarted;
+        public event Action AttackReleased;
+        public event Action AttackStarted;
+        public event Action ReloadStarted;
 
-        public event Action OnJumpStarted;
-        public event Action OnRunStarted;
-        public event Action OnRunReleased;
-        public event Action OnDashStarted;
+        public event Action JumpStarted;
+        public event Action RunStarted;
+        public event Action RunReleased;
+        public event Action DashStarted;
 
-        public event Action OnNextWeaponSelected;
-        public event Action OnPreviousWeaponSelected;
+        public event Action NextWeaponSelected;
+        public event Action PreviousWeaponSelected;
 
-        public event Action OnInteractStarted;
+        public event Action InteractStarted;
 
-        public event Action OnDebugMenuToggled;
-        public event Action OnPauseMenuToggled;
+        public event Action DebugMenuToggled;
+        public event Action PauseMenuToggled;
 
         [Inject] private InputActionsAsset _inputActions;
 
@@ -75,28 +75,28 @@ namespace scrbyy.FpsTemplate.InputSystem
             _inputActions.UI.TogglePause.performed -= OnPauseMenu;
         }
 
-        private void OnJump(InputAction.CallbackContext ctx) => OnJumpStarted?.Invoke();
+        private void OnJump(InputAction.CallbackContext ctx) => JumpStarted?.Invoke();
 
-        private void OnInteract(InputAction.CallbackContext ctx) => OnInteractStarted?.Invoke();
+        private void OnInteract(InputAction.CallbackContext ctx) => InteractStarted?.Invoke();
 
-        private void OnReload(InputAction.CallbackContext ctx) => OnReloadStarted?.Invoke();
+        private void OnReload(InputAction.CallbackContext ctx) => ReloadStarted?.Invoke();
 
-        private void OnNextWeapon(InputAction.CallbackContext ctx) => OnNextWeaponSelected?.Invoke();
+        private void OnNextWeapon(InputAction.CallbackContext ctx) => NextWeaponSelected?.Invoke();
 
-        private void OnPreviousWeapon(InputAction.CallbackContext ctx) => OnPreviousWeaponSelected?.Invoke();
+        private void OnPreviousWeapon(InputAction.CallbackContext ctx) => PreviousWeaponSelected?.Invoke();
 
-        private void OnRunStart(InputAction.CallbackContext ctx) => OnRunStarted?.Invoke();
+        private void OnRunStart(InputAction.CallbackContext ctx) => RunStarted?.Invoke();
 
-        private void OnRunCancel(InputAction.CallbackContext ctx) => OnRunReleased?.Invoke();
+        private void OnRunCancel(InputAction.CallbackContext ctx) => RunReleased?.Invoke();
 
-        private void OnDashStart(InputAction.CallbackContext ctx) => OnDashStarted?.Invoke();
+        private void OnDashStart(InputAction.CallbackContext ctx) => DashStarted?.Invoke();
 
-        private void OnShootStart(InputAction.CallbackContext ctx) => OnAttackStarted?.Invoke();
+        private void OnShootStart(InputAction.CallbackContext ctx) => AttackStarted?.Invoke();
 
-        private void OnShootCancel(InputAction.CallbackContext ctx) => OnAttackReleased?.Invoke();
+        private void OnShootCancel(InputAction.CallbackContext ctx) => AttackReleased?.Invoke();
 
-        private void OnDebugMenu(InputAction.CallbackContext ctx) => OnDebugMenuToggled?.Invoke();
+        private void OnDebugMenu(InputAction.CallbackContext ctx) => DebugMenuToggled?.Invoke();
 
-        private void OnPauseMenu(InputAction.CallbackContext ctx) => OnPauseMenuToggled?.Invoke();
+        private void OnPauseMenu(InputAction.CallbackContext ctx) => PauseMenuToggled?.Invoke();
     }
 }

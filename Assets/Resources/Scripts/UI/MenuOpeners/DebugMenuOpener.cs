@@ -1,5 +1,6 @@
-﻿using scrbyy.FpsTemplate.InputSystem.Interfaces;
-using Zenject;
+﻿using Zenject;
+
+using scrbyy.FpsTemplate.InputSystem.Interfaces;
 
 namespace scrbyy.FpsTemplate.UI.MenuOpeners
 {
@@ -9,12 +10,12 @@ namespace scrbyy.FpsTemplate.UI.MenuOpeners
 
         protected override void Unsubscribe()
         {
-            _uiMenuProvider.OnDebugMenuToggled -= ToggleMenu;
+            _uiMenuProvider.DebugMenuToggled -= ToggleMenu;
         }
 
         protected override void Subscribe()
         {
-            _uiMenuProvider.OnDebugMenuToggled += ToggleMenu;
+            _uiMenuProvider.DebugMenuToggled += ToggleMenu;
         }
     }
 }

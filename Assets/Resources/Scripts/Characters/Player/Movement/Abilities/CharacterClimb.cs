@@ -110,8 +110,8 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
             _isClimbing = false;
         }
 
-        private void OnEnable() => _inputProvider.OnJumpStarted += HandleJumpInput;
+        private void OnEnable() => _inputProvider.JumpStarted += HandleJumpInput;
 
-        private void OnDisable() => _inputProvider.OnJumpStarted -= HandleJumpInput;
+        private void OnDisable() => _inputProvider.JumpStarted -= HandleJumpInput;
     }
 }

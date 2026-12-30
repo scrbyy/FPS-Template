@@ -1,7 +1,8 @@
-﻿using scrbyy.FpsTemplate.InputSystem;
-using scrbyy.FpsTemplate.Services.UI;
+﻿using Zenject;
 using UnityEngine;
-using Zenject;
+
+using scrbyy.FpsTemplate.InputSystem;
+using scrbyy.FpsTemplate.Services.UI;
 
 namespace scrbyy.FpsTemplate.GameCycle
 {

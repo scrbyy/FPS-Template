@@ -1,6 +1,7 @@
-using scrbyy.FpsTemplate.InputSystem;
-using UnityEngine;
 using Zenject;
+using UnityEngine;
+
+using scrbyy.FpsTemplate.InputSystem;
 
 namespace scrbyy.FpsTemplate.Installers
 {

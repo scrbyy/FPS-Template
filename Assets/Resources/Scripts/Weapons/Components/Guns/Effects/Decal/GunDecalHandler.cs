@@ -8,7 +8,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns.Effects.Decal
 {
     public class GunDecalHandler : MonoBehaviour
     {
-        public event Action OnDecalSpawned;
+        public event Action DecalSpawned;
 
         [SerializeField] private List<WeaponInventory> _shootingCharacters;
         [SerializeField] private DecalPool _decalPool;
@@ -26,8 +26,8 @@ namespace scrbyy.FpsTemplate.Weapons.Guns.Effects.Decal
 
                 SubscribeToGun(character.SelectedWeapon);
 
-                character.OnWeaponSelected += HandleWeaponSelected;
-                character.OnWeaponUnselected += HandleWeaponUnselected;
+                character.WeaponSelected += HandleWeaponSelected;
+                character.WeaponUnselected += HandleWeaponUnselected;
             }
         }
 
@@ -38,8 +38,8 @@ namespace scrbyy.FpsTemplate.Weapons.Guns.Effects.Decal
                 if (character != null)
                 {
                     UnsubscribeFromGun(character.SelectedWeapon);
-                    character.OnWeaponSelected -= HandleWeaponSelected;
-                    character.OnWeaponUnselected -= HandleWeaponUnselected;
+                    character.WeaponSelected -= HandleWeaponSelected;
+                    character.WeaponUnselected -= HandleWeaponUnselected;
                 }
             }
         }
@@ -58,8 +58,8 @@ namespace scrbyy.FpsTemplate.Weapons.Guns.Effects.Decal
         {
             if (weapon is Gun gun)
             {
-                gun.OnContact -= CreateDecal;
-                gun.OnContact += CreateDecal;
+                gun.Contacted -= CreateDecal;
+                gun.Contacted += CreateDecal;
             }
         }
 
@@ -67,7 +67,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns.Effects.Decal
         {
             if (weapon is Gun gun)
             {
-                gun.OnContact -= CreateDecal;
+                gun.Contacted -= CreateDecal;
             }
         }
 
@@ -76,7 +76,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns.Effects.Decal
             if (_decalPool != null)
             {
                 _decalPool.Get(hitData);
-                OnDecalSpawned?.Invoke();
+                DecalSpawned?.Invoke();
             }
         }
     }

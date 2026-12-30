@@ -17,8 +17,8 @@ namespace scrbyy.FpsTemplate.UI.HUD
         {
             if (_weaponInventory != null)
             {
-                _weaponInventory.OnWeaponSelected += HandleWeaponSelected;
-                _weaponInventory.OnWeaponUnselected += HandleWeaponUnselected;
+                _weaponInventory.WeaponSelected += HandleWeaponSelected;
+                _weaponInventory.WeaponUnselected += HandleWeaponUnselected;
 
                 HandleWeaponSelected(_weaponInventory.SelectedWeapon);
             }
@@ -28,8 +28,8 @@ namespace scrbyy.FpsTemplate.UI.HUD
         {
             if (_weaponInventory != null)
             {
-                _weaponInventory.OnWeaponSelected -= HandleWeaponSelected;
-                _weaponInventory.OnWeaponUnselected -= HandleWeaponUnselected;
+                _weaponInventory.WeaponSelected -= HandleWeaponSelected;
+                _weaponInventory.WeaponUnselected -= HandleWeaponUnselected;
             }
 
             if (_currentAmmoWeapon != null)

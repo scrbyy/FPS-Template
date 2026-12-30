@@ -1,6 +1,5 @@
-﻿using scrbyy.FpsTemplate.InputSystem.Interfaces;
-
-using scrbyy.FpsTemplate.Weapons.Guns;
+﻿using scrbyy.FpsTemplate.Weapons.Guns;
+using scrbyy.FpsTemplate.InputSystem.Interfaces;
 
 namespace scrbyy.FpsTemplate.Weapons.Initialization
 {
@@ -11,12 +10,12 @@ namespace scrbyy.FpsTemplate.Weapons.Initialization
 
         public void Subscribe(Weapon weapon)
         {
-            if (weapon is Gun gun) _input.OnReloadStarted += gun.Reload;
+            if (weapon is Gun gun) _input.ReloadStarted += gun.Reload;
         }
 
         public void Unsubscribe(Weapon weapon)
         {
-            if (weapon is Gun gun) _input.OnReloadStarted -= gun.Reload;
+            if (weapon is Gun gun) _input.ReloadStarted -= gun.Reload;
         }
     }
 }

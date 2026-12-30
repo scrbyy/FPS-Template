@@ -1,10 +1,10 @@
 ﻿using UnityEngine;
 
+using scrbyy.FpsTemplate.SoundSystem;
 using scrbyy.FpsTemplate.Weapons.Data;
 using scrbyy.FpsTemplate.Weapons.AttackMethods;
 using scrbyy.FpsTemplate.Weapons.Data.Interfaces;
 using scrbyy.FpsTemplate.Characters.Player.Movement;
-using scrbyy.FpsTemplate.SoundSystem;
 using scrbyy.FpsTemplate.Weapons.Data.Interfaces.Sound;
 
 namespace scrbyy.FpsTemplate.Weapons

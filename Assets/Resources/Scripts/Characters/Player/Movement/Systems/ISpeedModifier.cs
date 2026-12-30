@@ -2,6 +2,6 @@
 {
     public interface ISpeedModifier
     {
-        public float SpeedMultiplier { get; }
+        float SpeedMultiplier { get; }
     }
 }

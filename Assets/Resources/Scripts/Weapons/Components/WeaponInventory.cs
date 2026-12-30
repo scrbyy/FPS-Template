@@ -10,9 +10,9 @@ namespace scrbyy.FpsTemplate.Weapons
 {
     public class WeaponInventory : MonoBehaviour
     {
-        public event Action<Weapon> OnWeaponUnselected;
+        public event Action<Weapon> WeaponUnselected;
 
-        public event Action<Weapon> OnWeaponSelected;
+        public event Action<Weapon> WeaponSelected;
 
         public Weapon SelectedWeapon => _selectedWeapon;
 
@@ -47,7 +47,7 @@ namespace scrbyy.FpsTemplate.Weapons
                 oldInitializer.Unselect(_selectedWeapon);
                 _selectedWeapon.gameObject.SetActive(false);
                 _selectedWeapon.Deinitialize();
-                OnWeaponUnselected?.Invoke(_selectedWeapon);
+                WeaponUnselected?.Invoke(_selectedWeapon);
             }
 
             SelectWeaponInternal(newWeaponID);
@@ -63,7 +63,7 @@ namespace scrbyy.FpsTemplate.Weapons
                 _selectedWeapon.gameObject.SetActive(true);
                 _selectedWeapon.Initialize();
                 newInitializer.Select(_selectedWeapon);
-                OnWeaponSelected?.Invoke(_selectedWeapon);
+                WeaponSelected?.Invoke(_selectedWeapon);
             }
         }
 
@@ -81,14 +81,14 @@ namespace scrbyy.FpsTemplate.Weapons
 
         private void OnEnable()
         {
-            _inputProvider.OnNextWeaponSelected += SetNextWeapon;
-            _inputProvider.OnPreviousWeaponSelected += SetPreviousWeapon;
+            _inputProvider.NextWeaponSelected += SetNextWeapon;
+            _inputProvider.PreviousWeaponSelected += SetPreviousWeapon;
         }
 
         private void OnDisable()
         {
-            _inputProvider.OnNextWeaponSelected -= SetNextWeapon;
-            _inputProvider.OnPreviousWeaponSelected -= SetPreviousWeapon;
+            _inputProvider.NextWeaponSelected -= SetNextWeapon;
+            _inputProvider.PreviousWeaponSelected -= SetPreviousWeapon;
         }
     }
 }

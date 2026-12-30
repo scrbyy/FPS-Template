@@ -28,12 +28,12 @@ namespace scrbyy.FpsTemplate.Weapons.Guns.Effects
 
         private void OnEnable()
         {
-            if (_gun != null) _gun.OnAttack += ShowLight;
+            if (_gun != null) _gun.Attacked += ShowLight;
         }
 
         private void OnDisable()
         {
-            if (_gun != null) _gun.OnAttack -= ShowLight;
+            if (_gun != null) _gun.Attacked -= ShowLight;
             CancelAndResetToken();
 
             if (_light != null)

@@ -33,15 +33,15 @@ namespace scrbyy.FpsTemplate.GameCycle
 
         private void OnEnable()
         {
-            _uiMenuProvider.OnPauseMenuToggled += TogglePauseState;
-            _playerHealth.OnValueExhausted += OnPlayerDeath;
+            _uiMenuProvider.PauseMenuToggled += TogglePauseState;
+            _playerHealth.ValueExhausted += OnPlayerDeath;
             _unpauseButton.OnButtonClickedEvent += TogglePauseState;
         }
 
         private void OnDisable()
         {
-            _uiMenuProvider.OnPauseMenuToggled -= TogglePauseState;
-            _playerHealth.OnValueExhausted -= OnPlayerDeath;
+            _uiMenuProvider.PauseMenuToggled -= TogglePauseState;
+            _playerHealth.ValueExhausted -= OnPlayerDeath;
             _unpauseButton.OnButtonClickedEvent -= TogglePauseState;
         }
     }

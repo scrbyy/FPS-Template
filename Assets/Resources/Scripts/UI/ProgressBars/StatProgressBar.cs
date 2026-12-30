@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+
 using scrbyy.FpsTemplate.Characters.Stats;
 
 namespace scrbyy.FpsTemplate.UI.ProgressBars
@@ -36,7 +37,7 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
         {
             if (_characterStat != null)
             {
-                _characterStat.OnValueChanged += SetValue;
+                _characterStat.ValueChanged += SetValue;
             }
         }
 
@@ -44,7 +45,7 @@ namespace scrbyy.FpsTemplate.UI.ProgressBars
         {
             if (_characterStat != null)
             {
-                _characterStat.OnValueChanged -= SetValue;
+                _characterStat.ValueChanged -= SetValue;
             }
 
             CancelAndDispose(ref _hideCts);

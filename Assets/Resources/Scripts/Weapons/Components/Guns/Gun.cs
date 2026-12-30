@@ -117,7 +117,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             if (_attackController != null)
             {
                 _attackController.ReadyToAttack += HandleAttack;
-                _attackExecuter.OnHit += HandleAttackerHit;
+                _attackExecuter.Hitted += HandleAttackerHit;
             }
         }
 
@@ -126,7 +126,7 @@ namespace scrbyy.FpsTemplate.Weapons.Guns
             if (_attackController != null)
             {
                 _attackController.ReadyToAttack -= HandleAttack;
-                _attackExecuter.OnHit -= HandleAttackerHit;
+                _attackExecuter.Hitted -= HandleAttackerHit;
             }
         }
 

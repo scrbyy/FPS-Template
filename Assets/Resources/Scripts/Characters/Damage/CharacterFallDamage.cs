@@ -1,8 +1,8 @@
-using UnityEngine;
 using Zenject;
+using UnityEngine;
 
-using scrbyy.FpsTemplate.Characters.Player.Movement;
 using scrbyy.FpsTemplate.Characters.Stats;
+using scrbyy.FpsTemplate.Characters.Player.Movement;
 using scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker;
 
 namespace scrbyy.FpsTemplate.Characters.Damage
@@ -38,14 +38,15 @@ namespace scrbyy.FpsTemplate.Characters.Damage
             _attachedHealth.TakeDamage(damage);
             _maxFallSpeed = 0f;
         }
+
         private void OnEnable()
         {
-            _groundChecker.OnGrounded += DoFallDamage;
+            _groundChecker.Grounded += DoFallDamage;
         }
 
         private void OnDisable()
         {
-            _groundChecker.OnGrounded -= DoFallDamage;
+            _groundChecker.Grounded -= DoFallDamage;
         }
     }
 }

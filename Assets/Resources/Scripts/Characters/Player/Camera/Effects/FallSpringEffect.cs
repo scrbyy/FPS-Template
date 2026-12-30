@@ -1,5 +1,5 @@
-using UnityEngine;
 using Zenject;
+using UnityEngine;
 
 using scrbyy.FpsTemplate.Characters.Player.Movement;
 using scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker;
@@ -72,13 +72,13 @@ namespace scrbyy.FpsTemplate.Characters.Player.CameraSystem.Effects
         private void OnEnable()
         {
             if (_groundCheck != null)
-                _groundCheck.OnGrounded += ApplyLandingForce;
+                _groundCheck.Grounded += ApplyLandingForce;
         }
 
         private void OnDisable()
         {
             if (_groundCheck != null)
-                _groundCheck.OnGrounded -= ApplyLandingForce;
+                _groundCheck.Grounded -= ApplyLandingForce;
         }
     }
 }

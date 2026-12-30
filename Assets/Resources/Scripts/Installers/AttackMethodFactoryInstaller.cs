@@ -1,5 +1,6 @@
-﻿using scrbyy.FpsTemplate.Weapons.AttackMethods;
-using Zenject;
+﻿using Zenject;
+
+using scrbyy.FpsTemplate.Weapons.AttackMethods;
 
 namespace scrbyy.FpsTemplate.Installers
 {

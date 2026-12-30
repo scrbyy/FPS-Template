@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
+using System.Collections.Generic;
 
-using scrbyy.FpsTemplate.Characters.Player.Movement.Abilities;
 using scrbyy.FpsTemplate.Characters.Player.Movement.Data;
+using scrbyy.FpsTemplate.Characters.Player.Movement.Abilities;
 
 namespace scrbyy.FpsTemplate.Characters.Player.Movement
 {
@@ -80,14 +80,14 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement
 
         private void OnEnable()
         {
-            _characterRun.OnRunStarted += SetRunSpeed;
-            _characterRun.OnRunEnded += SetWalkSpeed;
+            _characterRun.RunStarted += SetRunSpeed;
+            _characterRun.RunEnded += SetWalkSpeed;
         }
 
         private void OnDisable()
         {
-            _characterRun.OnRunStarted -= SetRunSpeed;
-            _characterRun.OnRunEnded -= SetWalkSpeed;
+            _characterRun.RunStarted -= SetRunSpeed;
+            _characterRun.RunEnded -= SetWalkSpeed;
         }
     }
 }

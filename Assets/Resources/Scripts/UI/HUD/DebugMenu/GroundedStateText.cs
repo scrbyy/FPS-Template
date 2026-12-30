@@ -1,6 +1,6 @@
 ﻿using TMPro;
-using UnityEngine;
 using Zenject;
+using UnityEngine;
 
 using scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker;
 

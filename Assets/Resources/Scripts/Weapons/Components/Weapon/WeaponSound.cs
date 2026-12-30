@@ -42,14 +42,14 @@ namespace scrbyy.FpsTemplate.Weapons.Effects
 
         protected virtual void OnEnable()
         {
-            Weapon.OnAttack += _playAttackSound;
-            Weapon.OnOpening += _playOpenSound;
+            Weapon.Attacked += _playAttackSound;
+            Weapon.Opening += _playOpenSound;
         }
 
         protected virtual void OnDisable()
         {
-            Weapon.OnAttack -= _playAttackSound;
-            Weapon.OnOpening -= _playOpenSound;
+            Weapon.Attacked -= _playAttackSound;
+            Weapon.Opening -= _playOpenSound;
         }
     }
 }

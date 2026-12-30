@@ -1,19 +1,21 @@
+using System;
+using Zenject;
+using UnityEngine;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
-using Zenject;
 
-using scrbyy.FpsTemplate.InputSystem.Interfaces;
 using scrbyy.FpsTemplate.Characters.Stats;
-using scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker;
+using scrbyy.FpsTemplate.InputSystem.Interfaces;
 using scrbyy.FpsTemplate.Characters.Player.Movement.Collisions;
+using scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker;
+
 
 namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
 {
     public class CharacterRun : MonoBehaviour
     {
-        public event System.Action OnRunStarted;
-        public event System.Action OnRunEnded;
+        public event Action RunStarted;
+        public event Action RunEnded;
 
         [SerializeField] private float _staminaCost;
 
@@ -50,7 +52,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
 
             ReduceStaminaAsync(_runCts.Token).Forget();
 
-            OnRunStarted?.Invoke();
+            RunStarted?.Invoke();
         }
 
         private void CancelRun()
@@ -66,7 +68,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
                 _runCts = null;
             }
 
-            OnRunEnded?.Invoke();
+            RunEnded?.Invoke();
         }
 
         private async UniTaskVoid ReduceStaminaAsync(CancellationToken cancellationToken)
@@ -89,14 +91,14 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
 
         private void OnEnable()
         {
-            _inputProvider.OnRunStarted += TryRun;
-            _inputProvider.OnRunReleased += CancelRun;
+            _inputProvider.RunStarted += TryRun;
+            _inputProvider.RunReleased += CancelRun;
         }
 
         private void OnDisable()
         {
-            _inputProvider.OnRunReleased -= CancelRun;
-            _inputProvider.OnRunStarted -= TryRun;
+            _inputProvider.RunReleased -= CancelRun;
+            _inputProvider.RunStarted -= TryRun;
 
             CancelRun();
         }

@@ -5,8 +5,9 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker
 {
     public class SphereGroundChecker : MonoBehaviour, IGroundChecker
     {
+        public event Action Grounded;
+
         public bool IsGrounded => _isGrounded;
-        public event Action OnGrounded;
 
         [Header("Sphere Settings")]
         [SerializeField] private Transform _checkPoint;
@@ -25,7 +26,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker
 
             if (_isGrounded && !_wasGrounded)
             {
-                OnGrounded?.Invoke();
+                Grounded?.Invoke();
             }
 
             _wasGrounded = _isGrounded;

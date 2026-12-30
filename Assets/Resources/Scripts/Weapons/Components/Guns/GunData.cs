@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
+using scrbyy.FpsTemplate.SoundSystem;
 using scrbyy.FpsTemplate.Weapons.Data.Interfaces;
 using scrbyy.FpsTemplate.Weapons.Data.Interfaces.Sound;
-using scrbyy.FpsTemplate.SoundSystem;
 
 namespace scrbyy.FpsTemplate.Weapons.Guns
 {

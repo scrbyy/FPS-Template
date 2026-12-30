@@ -1,8 +1,8 @@
 ﻿using Zenject;
 using UnityEngine;
 
-using scrbyy.FpsTemplate.InputSystem.Interfaces;
 using scrbyy.FpsTemplate.Characters.Stats;
+using scrbyy.FpsTemplate.InputSystem.Interfaces;
 using scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker;
 
 namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
@@ -62,12 +62,12 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
 
         private void OnEnable()
         {
-            _inputProvider.OnDashStarted += TryPerformDash;
+            _inputProvider.DashStarted += TryPerformDash;
         }
 
         private void OnDisable()
         {
-            _inputProvider.OnDashStarted -= TryPerformDash;
+            _inputProvider.DashStarted -= TryPerformDash;
         }
     }
 }

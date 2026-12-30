@@ -4,7 +4,7 @@ namespace scrbyy.FpsTemplate.InputSystem.Interfaces
 {
     public interface ILoadoutInputProvider
     {
-        event Action OnNextWeaponSelected;
-        event Action OnPreviousWeaponSelected;
+        event Action NextWeaponSelected;
+        event Action PreviousWeaponSelected;
     }
 }

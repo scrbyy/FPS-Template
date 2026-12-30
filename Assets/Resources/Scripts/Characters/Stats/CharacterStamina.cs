@@ -1,6 +1,6 @@
 using UnityEngine;
-using Cysharp.Threading.Tasks;
 using System.Threading;
+using Cysharp.Threading.Tasks;
 
 namespace scrbyy.FpsTemplate.Characters.Stats
 {

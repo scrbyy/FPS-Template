@@ -9,14 +9,14 @@ namespace scrbyy.FpsTemplate.Weapons.Initialization
 
         public void Subscribe(Weapon weapon)
         {
-            _inputProvider.OnAttackStarted += weapon.Attack;
-            _inputProvider.OnAttackReleased += weapon.StopAttack;
+            _inputProvider.AttackStarted += weapon.Attack;
+            _inputProvider.AttackReleased += weapon.StopAttack;
         }
 
         public void Unsubscribe(Weapon weapon)
         {
-            _inputProvider.OnAttackStarted -= weapon.Attack;
-            _inputProvider.OnAttackReleased -= weapon.StopAttack;
+            _inputProvider.AttackStarted -= weapon.Attack;
+            _inputProvider.AttackReleased -= weapon.StopAttack;
         }
     }
 }

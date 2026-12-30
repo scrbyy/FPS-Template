@@ -1,9 +1,9 @@
-using UnityEngine;
 using Zenject;
+using UnityEngine;
 
-using scrbyy.FpsTemplate.InputSystem.Interfaces;
 using scrbyy.FpsTemplate.Services;
 using scrbyy.FpsTemplate.Characters.Stats;
+using scrbyy.FpsTemplate.InputSystem.Interfaces;
 using scrbyy.FpsTemplate.Characters.Player.Movement.Collisions.GroundChecker;
 
 namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
@@ -37,13 +37,13 @@ namespace scrbyy.FpsTemplate.Characters.Player.Movement.Abilities
         private void OnEnable()
         {
             if (_inputProvider != null)
-                _inputProvider.OnJumpStarted += BufferJumpInput;
+                _inputProvider.JumpStarted += BufferJumpInput;
         }
 
         private void OnDisable()
         {
             if (_inputProvider != null)
-                _inputProvider.OnJumpStarted -= BufferJumpInput;
+                _inputProvider.JumpStarted -= BufferJumpInput;
         }
 
         private void Update()

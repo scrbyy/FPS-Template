@@ -7,7 +7,7 @@ namespace scrbyy.FpsTemplate.GameCycle
 {
     public class GameFSM : MonoBehaviour
     {
-        public event Action<IGameState> OnStateChanged;
+        public event Action<IGameState> StateChanged;
         public IGameState CurrentState { get; private set; }
 
         private Dictionary<Type, IGameState> _states;
@@ -42,7 +42,7 @@ namespace scrbyy.FpsTemplate.GameCycle
             CurrentState?.Exit();
             CurrentState = newState;
             CurrentState.Enter();
-            OnStateChanged?.Invoke(CurrentState);
+            StateChanged?.Invoke(CurrentState);
         }
     }
 }

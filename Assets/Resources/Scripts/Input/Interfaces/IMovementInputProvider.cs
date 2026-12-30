@@ -7,11 +7,11 @@ namespace scrbyy.FpsTemplate.InputSystem.Interfaces
     {
         Vector2 MoveInput { get; }
 
-        event Action OnJumpStarted;
+        event Action JumpStarted;
 
-        event Action OnRunStarted;
-        event Action OnRunReleased;
+        event Action RunStarted;
+        event Action RunReleased;
 
-        event Action OnDashStarted;
+        event Action DashStarted;
     }
 }

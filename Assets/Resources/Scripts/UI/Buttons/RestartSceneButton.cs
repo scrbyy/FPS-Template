@@ -1,6 +1,6 @@
+using Zenject;
 using UnityEngine;
 using UnityEngine.UI;
-using Zenject;
 
 using scrbyy.FpsTemplate.GameCycle;
 

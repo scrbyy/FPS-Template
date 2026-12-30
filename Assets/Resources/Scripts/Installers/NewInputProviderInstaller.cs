@@ -1,5 +1,5 @@
-using UnityEngine;
 using Zenject;
+using UnityEngine;
 
 using scrbyy.FpsTemplate.InputSystem;
 using scrbyy.FpsTemplate.InputSystem.Interfaces;

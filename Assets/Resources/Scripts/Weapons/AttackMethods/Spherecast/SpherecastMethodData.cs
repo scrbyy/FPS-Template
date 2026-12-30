@@ -1,10 +1,9 @@
 ﻿using System;
-using UnityEngine;
 using Zenject;
+using UnityEngine;
 
 namespace scrbyy.FpsTemplate.Weapons.AttackMethods
 {
-
     [Serializable]
     public class SpherecastMethodData : AttackMethodData
     {
