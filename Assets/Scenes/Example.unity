@@ -167,7 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b6c25bb8ecd74945bd5801235c2fa3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStamina
-  _currentValue: 100
+  _startValue: 100
   _maxValue: 100
   _autoRecover: 1
   _recoveryCooldown: 1
@@ -17490,7 +17490,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95b1cef22ae58904e9f09fca2775c5b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _currentValue: 100
+  _startValue: 100
   _maxValue: 100
   _autoRecover: 1
   _recoveryCooldown: 1
@@ -42087,11 +42087,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0961b6a261c68254c8b373a4af171e2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _currentValue: 100
+  _startValue: 100
   _maxValue: 100
-  _autoRecover: 0
-  _recoveryCooldown: 0
-  _recoverySpeed: 0
+  _autoRecover: 1
+  _recoveryCooldown: 1
+  _recoverySpeed: 20
 --- !u!1 &1844808645
 GameObject:
   m_ObjectHideFlags: 0

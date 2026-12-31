@@ -11,13 +11,19 @@ namespace scrbyy.FpsTemplate.Characters.Stats
         public float MaxValue => _maxValue;
         public float CurrentValue => _currentValue;
 
-        [SerializeField] protected float _currentValue;
+        [SerializeField] protected float _startValue;
         [SerializeField] protected float _maxValue;
+        [SerializeField] protected float _currentValue;
 
         protected bool _isExhausted;
 
         public abstract void Add(float value);
         public abstract void Spend(float value);
+
+        protected virtual void Awake()
+        {
+            _currentValue = Mathf.Clamp(_startValue, 0f, _maxValue);
+        }
 
         protected virtual void IncreaseValue(float increasingValue)
         {

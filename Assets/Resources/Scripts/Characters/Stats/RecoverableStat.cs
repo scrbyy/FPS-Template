@@ -15,8 +15,9 @@ namespace scrbyy.FpsTemplate.Characters.Stats
 
         protected readonly StatRecoverer _recoverer = new();
 
-        protected void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             _recoverer.Initialize(
                 ownerCancellationToken: destroyCancellationToken,
                 recoveryCooldown: _recoveryCooldown,
