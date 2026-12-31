@@ -6106,7 +6106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87fac49dca8627641b84278d9119fb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraLook
-  _sensitivity: 0.05
+  _sensitivity: 0.04
   _maxViewAngle: 90
   _minViewAngle: -90
   _headTransform: {fileID: 1915844012}
