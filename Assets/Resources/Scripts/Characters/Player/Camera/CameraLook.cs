@@ -10,7 +10,7 @@ namespace scrbyy.FpsTemplate.Characters.Player.CameraSystem
     public class CameraLook : RotationEffect
     {
         [Header("Sensitivity")]
-        [SerializeField] private float _sensitivity;
+        [SerializeField, Range(0.01f, 1f)] private float _sensitivity;
 
         [Header("Clamping")]
         [SerializeField] private float _maxViewAngle;
@@ -31,15 +31,15 @@ namespace scrbyy.FpsTemplate.Characters.Player.CameraSystem
 
         private void Update()
         {
-            Vector2 lookInput = _inputProvider.LookInput;
+            Vector2 rawInput = _inputProvider.LookInput;
 
-            float mouseX = lookInput.x * _sensitivity;
-            float mouseY = lookInput.y * _sensitivity;
+            float lookInputX = rawInput.x * _sensitivity;
+            float lookInputY = rawInput.y * _sensitivity;
 
-            _xRotation += mouseX;
+            _xRotation += lookInputX;
             _playerTransform.localRotation = Quaternion.Euler(0, _xRotation, 0);
 
-            _yRotation -= mouseY;
+            _yRotation -= lookInputY;
             _yRotation = Mathf.Clamp(_yRotation, _minViewAngle, _maxViewAngle);
         }
     }
